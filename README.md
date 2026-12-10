@@ -690,28 +690,24 @@ Note: with no numerical argument, the REPL is default for the first REPL.
 | n    | `]f` | Go to the start of next function definition |
 | n    | `]k` | The same as `]<Leader>c`                    |
 | n    | `]l` | Go to the start of next loop                |
-| n    | `]c` | Go to the start of next if-else conditions  |
 
 | Mode | LHS  | RHS/Functionality                         |
 | ---- | ---- | ----------------------------------------- |
 | n    | `]F` | Go to the end of next function definition |
 | n    | `]K` | The same as `]<Leader>C`                  |
 | n    | `]L` | Go to the end of next loop                |
-| n    | `]C` | Go to the end of next if-else conditions  |
 
 | Mode | LHS  | RHS/Functionality                               |
 | ---- | ---- | ----------------------------------------------- |
 | n    | `[f` | Go to the start of previous function definition |
 | n    | `[k` | The same as `[<Leader>c`                        |
 | n    | `[l` | Go to the start of previous loop                |
-| n    | `[c` | Go to the start of previous if-else conditions  |
 
 | Mode | LHS  | RHS/Functionality                             |
 | ---- | ---- | --------------------------------------------- |
 | n    | `[F` | Go to the end of previous function definition |
 | n    | `[K` | The same as `[<Leader>C`                      |
 | n    | `[L` | Go to the end of previous loop                |
-| n    | `[C` | Go to the end of previous if-else conditions  |
 
 ### Miscellenous
 

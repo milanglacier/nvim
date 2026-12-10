@@ -165,7 +165,8 @@ return {
                 ['f'] = '@function.outer',
                 ['k'] = '@class.outer',
                 ['l'] = '@loop.outer',
-                ['c'] = '@conditional.outer',
+                -- 'c' is left out on purpose: it also produces ]C and [C,
+                -- which Nvim 0.13 uses to jump between multicursors.
             }
 
             autocmd('FileType', {
