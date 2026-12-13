@@ -11,7 +11,10 @@ return {
         config = function()
             require('project_nvim').setup {
                 detection_methods = { 'pattern' },
-                patterns = { '.git', '.svn', 'Makefile', 'NAMESPACE', '.hg', 'setup.py' },
+                -- Only version control markers count as a project root. Build
+                -- files such as Makefile or package.json are left out so that
+                -- a subpackage inside a monorepo does not become its own root.
+                patterns = { '.git', '.hg', '.svn', '.jj', '.bzr', '_darcs' },
                 show_hidden = true,
             }
         end,
