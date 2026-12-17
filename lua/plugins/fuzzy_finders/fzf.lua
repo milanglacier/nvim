@@ -120,8 +120,10 @@ local M = {
                     },
                 },
 
-                previews = {
-                    syntax_limit_b = 1024 * 1000, -- 1MB
+                previewers = {
+                    builtin = {
+                        syntax_limit_b = 1024 * 1000, -- 1MB
+                    },
                 },
 
                 files = {
