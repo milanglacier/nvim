@@ -175,7 +175,7 @@ M.my_augroup = augroup('MyAugroup', {})
 autocmd('TextYankPost', {
     group = M.my_augroup,
     callback = function()
-        vim.hl.on_yank { higroup = 'IncSearch', timeout = 400 }
+        vim.hl.hl_op { higroup = 'IncSearch', timeout = 400 }
     end,
     desc = 'highlight yanked text',
 })
@@ -321,7 +321,7 @@ function M.osc52_yank_opfunc(type)
     local encoded = vim.base64.encode(table.concat(lines, '\n'))
     vim.api.nvim_ui_send(string.format('\027]52;c;%s\027\\', encoded))
 
-    vim.hl.on_yank {
+    vim.hl.hl_op {
         higroup = 'IncSearch',
         timeout = 400,
         event = { operator = 'y', regtype = regtype },
