@@ -51,6 +51,9 @@ local M = {
             keymap('v', '<leader>gmb', '<cmd>FzfLua git_bcommits<cr>', opts_desc 'Git Hunk Log')
         end,
         config = function()
+            -- Ensure snacks.image is loaded so fzf-lua's builtin previewer can render images.
+            require 'snacks'
+
             local actions = require 'fzf-lua.actions'
 
             require('fzf-lua').setup {

@@ -23,6 +23,29 @@ Milanglacier.snacks.module.notifier = function()
     end
 end
 
+-- Enable Snacks.image module for image buffer and picker previews
+Milanglacier.snacks.module.image = function()
+    local formats = { 'png', 'jpg', 'jpeg', 'gif', 'bmp', 'webp', 'tiff', 'heic', 'avif' }
+
+    Milanglacier.snacks.opts.image = {
+        enabled = true,
+        formats = formats,
+        doc = { enabled = false },
+    }
+
+    autocmd('BufReadCmd', {
+        group = my_augroup,
+        once = true,
+        pattern = vim.tbl_map(function(ext)
+            return '*.' .. ext
+        end, formats),
+        desc = 'Load snacks.image when opening an image buffer',
+        callback = function()
+            require 'snacks'
+        end,
+    })
+end
+
 return {
     {
         'nvim-lualine/lualine.nvim',

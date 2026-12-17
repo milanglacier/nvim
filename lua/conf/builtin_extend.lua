@@ -194,9 +194,9 @@ end
 command('PingCursor', 'lua require("conf.builtin_extend").ping_cursor()', {})
 
 autocmd('BufEnter', {
-    pattern = { '*.pdf', '*.png', '*.jpg', '*.jpeg' },
+    pattern = { '*.pdf' },
     group = M.my_augroup,
-    desc = 'open binary files with system default application',
+    desc = 'open pdf files with system default application',
     callback = function()
         local filename = vim.api.nvim_buf_get_name(0)
         vim.ui.open(filename)
