@@ -52,7 +52,7 @@ local M = {
         end,
         config = function()
             -- Ensure snacks.image is loaded so fzf-lua's builtin previewer can render images.
-            require 'snacks'
+            pcall(require, 'snacks')
 
             local actions = require 'fzf-lua.actions'
 
