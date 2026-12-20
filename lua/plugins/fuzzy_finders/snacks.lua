@@ -1,4 +1,4 @@
-local M = {}
+local keymap = vim.api.nvim_set_keymap
 
 local opts_desc = function(desc)
     return {
@@ -12,10 +12,8 @@ local function snacks(cmd)
     return string.format('<cmd>lua require("snacks").picker.%s<cr>', cmd)
 end
 
-local keymap = vim.api.nvim_set_keymap
-
---- enable snacks.picker module
-Milanglacier.snacks.module.picker = function()
+-- snacks.picker
+do
     keymap('n', '<Leader>ff', snacks 'files { hidden = true }', opts_desc 'Find Files')
     keymap('n', '<Leader>fF', snacks 'files { hidden = true, ignored = true }', opts_desc 'Find Files No ignore')
     keymap('n', '<Leader>fg', snacks 'grep { hidden = true }', opts_desc 'Find Live Grep')
@@ -75,5 +73,3 @@ Milanglacier.snacks.module.picker = function()
         },
     }
 end
-
-return M

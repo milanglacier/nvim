@@ -6,6 +6,18 @@ vim.o.backup = false
 
 vim.g.skip_defaults_vim = 1
 
+-- Disable unused built-in plugins
+vim.g.loaded_gzip = 1
+vim.g.loaded_matchit = 1
+vim.g.loaded_matchparen = 1
+vim.g.loaded_netrw = 1
+vim.g.loaded_netrwPlugin = 1
+vim.g.loaded_tarPlugin = 1
+vim.g.loaded_2html_plugin = 1
+vim.g.loaded_tutor_mode_plugin = 1
+vim.g.loaded_zipPlugin = 1
+vim.g.loaded_nvim_zip_plugin = 1
+
 vim.o.exrc = true
 
 vim.o.number = true
@@ -70,7 +82,6 @@ vim.o.guicursor = table.concat(gui_cursor, ',')
 ---@field snacks MilanGlacier.SnacksConfig
 
 ---@class MilanGlacier.SnacksConfig
----@field module table<string, fun()>
 ---@field opts table
 
 -- Configuration options for Neovim plugins
@@ -80,7 +91,6 @@ Milanglacier = {
     blink_use_main = false,
     fuzzy_finder = 'fzf',
     snacks = {
-        module = {},
         opts = {},
     },
 }
