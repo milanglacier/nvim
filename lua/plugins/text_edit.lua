@@ -3,7 +3,7 @@ local autocmd = vim.api.nvim_create_autocmd
 local keymap = vim.api.nvim_set_keymap
 
 -- mini.nvim
-do
+local function load_mini()
     vim.pack.add({ 'https://github.com/nvim-mini/mini.nvim' }, { confirm = false })
 
     keymap('n', 'ys', '<Plug>(mini-surround-add)', {})
@@ -71,9 +71,10 @@ do
     -- setup mini.git
     require('conf.vcs').mini_git_setup()
 end
+load_mini()
 
 -- vim-sneak
-do
+local function load_vim_sneak()
     vim.g['sneak#label'] = 1
     vim.g['sneak#use_ic_scs'] = 1
 
@@ -84,27 +85,31 @@ do
     keymap('', 't', '<Plug>Sneak_t', {})
     keymap('', 'T', '<Plug>Sneak_T', {})
 end
+load_vim_sneak()
 
 -- vim-easy-align
-do
+local function load_vim_easy_align()
     vim.pack.add({ 'https://github.com/junegunn/vim-easy-align' }, { confirm = false })
 
     keymap('x', 'ga', '<Plug>(EasyAlign)', {})
     keymap('n', 'ga', '<Plug>(EasyAlign)', {})
 end
+load_vim_easy_align()
 
 -- vim-repeat
-do
+local function load_vim_repeat()
     vim.pack.add({ 'https://github.com/tpope/vim-repeat' }, { confirm = false })
 end
+load_vim_repeat()
 
 -- vim-indent-object
-do
+local function load_vim_indent_object()
     vim.pack.add({ 'https://github.com/michaeljsmith/vim-indent-object' }, { confirm = false })
 end
+load_vim_indent_object()
 
 -- dsf.vim
-do
+local function load_dsf()
     vim.g.dsf_no_mappings = 1
 
     vim.pack.add({ 'https://github.com/AndrewRadev/dsf.vim' }, { confirm = false })
@@ -127,9 +132,10 @@ do
     keymap('n', 'dsnf', '<Plug>DsfNextDelete', { silent = true })
     keymap('n', 'csnf', '<Plug>DsfNextChange', { silent = true })
 end
+load_dsf()
 
 -- substitute.nvim
-do
+local function load_substitute()
     vim.pack.add({ 'https://github.com/gbprod/substitute.nvim' }, { confirm = false })
 
     keymap('n', 'gs', "<cmd>lua require('substitute').operator()<cr>", { noremap = true })
@@ -139,9 +145,10 @@ do
 
     require('substitute').setup {}
 end
+load_substitute()
 
 -- vim-matchup
-do
+local function load_vim_matchup()
     -- disable builtin keymaps
     vim.g.matchup_mappings_enabled = 0
 
@@ -151,14 +158,16 @@ do
     vim.keymap.set({ 'x', 'o' }, 'a%', '<plug>(matchup-a%)', { noremap = false })
     vim.keymap.set({ 'x', 'o' }, 'i%', '<plug>(matchup-i%)', { noremap = false })
 end
+load_vim_matchup()
 
 -- vim-exchange
-do
+local function load_vim_exchange()
     vim.pack.add({ 'https://github.com/tommcdo/vim-exchange' }, { confirm = false })
 end
+load_vim_exchange()
 
 -- vim-textobj-user
-do
+local function load_vim_textobj_user()
     vim.g.textobj_between_no_default_key_mappings = 1
     vim.g.textobj_chainmember_no_default_key_mappings = 1
 
@@ -178,9 +187,10 @@ do
     keymap('x', 'a.', '<Plug>(textobj-chainmember-a)', {})
     keymap('x', 'i.', '<Plug>(textobj-chainmember-i)', {})
 end
+load_vim_textobj_user()
 
 -- dial.nvim
-do
+local function load_dial()
     vim.pack.add({ 'https://github.com/monaqa/dial.nvim' }, { confirm = false })
 
     vim.keymap.set('n', '<C-a>', function()
@@ -226,9 +236,10 @@ do
         default = universal,
     }
 end
+load_dial()
 
 -- nvim-colorizer.lua
-do
+local function load_nvim_colorizer()
     vim.pack.add({ 'https://github.com/catgoose/nvim-colorizer.lua' }, { confirm = false })
 
     require('colorizer').setup {
@@ -236,11 +247,13 @@ do
         enable_named_colors = false,
     }
 end
+load_nvim_colorizer()
 
 -- todo-comments.nvim
-do
+local function load_todo_comments()
     vim.pack.add({ 'https://github.com/folke/todo-comments.nvim' }, { confirm = false })
 
     -- don't show icons at status column
     require('todo-comments').setup { signs = false }
 end
+load_todo_comments()

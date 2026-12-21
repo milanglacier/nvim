@@ -9,7 +9,7 @@ local opts_desc = function(desc)
 end
 
 -- telescope.nvim and extensions
-do
+local function load_telescope()
     vim.pack.add({
         'https://github.com/nvim-telescope/telescope.nvim',
         'https://github.com/nvim-telescope/telescope-fzf-native.nvim',
@@ -114,3 +114,4 @@ do
     require('telescope').load_extension 'projects'
     require('telescope').load_extension 'ui-select'
 end
+load_telescope()

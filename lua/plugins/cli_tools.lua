@@ -4,13 +4,14 @@ local my_augroup = require('conf.builtin_extend').my_augroup
 local bufmap = vim.api.nvim_buf_set_keymap
 
 -- mason.nvim: an installer for a bunch of CLI tools (e.g. LSP, linters)
-do
+local function load_mason()
     vim.pack.add({ 'https://github.com/mason-org/mason.nvim' }, { confirm = false })
     require('mason').setup()
 end
+load_mason()
 
 -- jupytext.nvim
-do
+local function load_jupytext()
     -- FIXME:
     -- 1. We are using our own fork instead of the original upstream
     -- (goerz/jupytext.nvim) because our PRs are still awaiting upstream
@@ -37,9 +38,10 @@ do
         autosync = false,
     }
 end
+load_jupytext()
 
 -- yarepl.nvim
-do
+local function load_yarepl()
     vim.pack.add({ 'https://github.com/milanglacier/yarepl.nvim' }, { confirm = false })
 
     ----- Set Aichat Keymap ------
@@ -286,9 +288,10 @@ do
         },
     }
 end
+load_yarepl()
 
 -- gitsigns.nvim
-do
+local function load_gitsigns()
     vim.pack.add({ 'https://github.com/lewis6991/gitsigns.nvim' }, { confirm = false })
 
     keymap('n', '<Leader>gp', '<cmd>Gitsigns preview_hunk<CR>', { desc = 'preview hunk' })
@@ -330,9 +333,10 @@ do
 
     require('gitsigns').setup { update_debounce = 200 }
 end
+load_gitsigns()
 
 -- diffview.nvim
-do
+local function load_diffview()
     -- I don't use this plugin very often. I've thought about removing it,
     -- but it's still pretty useful, especially for showing side-by-side
     -- diffs in two panels. So, I decided to keep the plugin and its
@@ -341,9 +345,10 @@ do
     -- regular key bindings.
     vim.pack.add({ 'https://github.com/sindrets/diffview.nvim' }, { confirm = false })
 end
+load_diffview()
 
 -- grug-far.nvim
-do
+local function load_grug_far()
     vim.pack.add({ 'https://github.com/MagicDuck/grug-far.nvim' }, { confirm = false })
 
     local function grugfar(mode, wincmd, current_word, current_file)
@@ -393,9 +398,10 @@ do
 
     require('grug-far').setup { startInInsertMode = false }
 end
+load_grug_far()
 
 -- vim-gutentags
-do
+local function load_vim_gutentags()
     vim.g.gutentags_add_ctrlp_root_markers = 0
     vim.g.gutentags_ctags_exclude = { '.*', '**/.*' }
     vim.g.gutentags_generate_on_new = 0
@@ -411,3 +417,4 @@ do
 
     vim.pack.add({ 'https://github.com/ludovicchabant/vim-gutentags' }, { confirm = false })
 end
+load_vim_gutentags()

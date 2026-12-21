@@ -1,7 +1,7 @@
 local blink_use_main = Milanglacier.blink_use_main
 
 -- blink.cmp and blink.compat
-do
+local function load_blink_cmp()
     local version = not blink_use_main and vim.version.range '*' or nil
 
     vim.pack.add({
@@ -160,3 +160,4 @@ do
         term = { enabled = false },
     }
 end
+load_blink_cmp()

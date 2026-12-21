@@ -10,7 +10,7 @@ local function opts(desc, callback)
 end
 
 -- snacks.notifier
-do
+local function load_snacks_notifier()
     keymap('n', '<leader>fn', '<cmd>lua require("snacks.notifier").show_history()<cr>', opts 'Notification History')
     Milanglacier.snacks.opts.notifier = {
         enabled = true,
@@ -27,9 +27,10 @@ do
         snacks.notifier.notify(...)
     end
 end
+load_snacks_notifier()
 
 -- snacks.image: image buffer and picker previews
-do
+local function load_snacks_image()
     local formats = { 'png', 'jpg', 'jpeg', 'gif', 'bmp', 'webp', 'tiff', 'heic', 'avif' }
 
     Milanglacier.snacks.opts.image = {
@@ -38,9 +39,10 @@ do
         doc = { enabled = false },
     }
 end
+load_snacks_image()
 
 -- lualine.nvim
-do
+local function load_lualine()
     vim.pack.add({ 'https://github.com/nvim-lualine/lualine.nvim' }, { confirm = false })
 
     local lualine = require 'lualine'
@@ -138,9 +140,10 @@ do
         extensions = { 'aerial', 'neo-tree', 'quickfix', 'toggleterm', 'fzf' },
     }
 end
+load_lualine()
 
 -- trouble.nvim
-do
+local function load_trouble()
     vim.pack.add({ 'https://github.com/folke/trouble.nvim' }, { confirm = false })
 
     local ui = require 'conf.ui'
@@ -163,9 +166,10 @@ do
         },
     }
 end
+load_trouble()
 
 -- which-key.nvim
-do
+local function load_which_key()
     vim.pack.add({ 'https://github.com/folke/which-key.nvim' }, { confirm = false })
 
     local which_key = require 'which-key'
@@ -241,9 +245,10 @@ do
         end,
     })
 end
+load_which_key()
 
 -- indent-blankline.nvim
-do
+local function load_indent_blankline()
     vim.pack.add({ 'https://github.com/lukas-reineke/indent-blankline.nvim' }, { confirm = false })
 
     require('ibl').setup {
@@ -270,3 +275,4 @@ do
         },
     }
 end
+load_indent_blankline()

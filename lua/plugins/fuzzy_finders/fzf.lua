@@ -8,7 +8,7 @@ local opts_desc = function(desc)
 end
 
 -- fzf-lua
-do
+local function load_fzf_lua()
     vim.pack.add({ 'https://github.com/ibhagwan/fzf-lua' }, { confirm = false })
 
     keymap('n', '<Leader>ff', '<cmd>FzfLua files<cr>', opts_desc 'Fzf Files')
@@ -180,3 +180,4 @@ do
         },
     }
 end
+load_fzf_lua()

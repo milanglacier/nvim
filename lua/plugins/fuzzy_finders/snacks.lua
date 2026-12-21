@@ -13,7 +13,7 @@ local function snacks(cmd)
 end
 
 -- snacks.picker
-do
+local function load_snacks_picker()
     keymap('n', '<Leader>ff', snacks 'files { hidden = true }', opts_desc 'Find Files')
     keymap('n', '<Leader>fF', snacks 'files { hidden = true, ignored = true }', opts_desc 'Find Files No ignore')
     keymap('n', '<Leader>fg', snacks 'grep { hidden = true }', opts_desc 'Find Live Grep')
@@ -73,3 +73,4 @@ do
         },
     }
 end
+load_snacks_picker()
