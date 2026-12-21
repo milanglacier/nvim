@@ -4,8 +4,8 @@ local autocmd = vim.api.nvim_create_autocmd
 local my_augroup = require('conf.builtin_extend').my_augroup
 local bufmap = vim.api.nvim_buf_set_keymap
 
--- mason.nvim: an installer for a bunch of CLI tools (e.g. LSP, linters)
-local function load_mason()
+-- plugin: mason.nvim: an installer for a bunch of CLI tools (e.g. LSP, linters)
+do
     pack.add { 'https://github.com/mason-org/mason.nvim' }
 
     pack.config('mason.nvim', function()
@@ -15,10 +15,9 @@ local function load_mason()
     pack.on_cmd('mason.nvim', { 'Mason', 'MasonInstall', 'MasonUpdate', 'MasonUninstall' })
     pack.on_module('mason.nvim', { 'mason', 'mason-registry' })
 end
-load_mason()
 
--- jupytext.nvim
-local function load_jupytext()
+-- plugin: jupytext.nvim
+do
     -- FIXME:
     -- 1. We are using our own fork instead of the original upstream
     -- (goerz/jupytext.nvim) because our PRs are still awaiting upstream
@@ -54,10 +53,9 @@ local function load_jupytext()
         pack.on_event('jupytext.nvim', { 'VeryLazy', 'LazyFile' })
     end
 end
-load_jupytext()
 
--- yarepl.nvim
-local function load_yarepl()
+-- plugin: yarepl.nvim
+do
     pack.add { 'https://github.com/milanglacier/yarepl.nvim' }
 
     ----- Set Aichat Keymap ------
@@ -313,10 +311,9 @@ local function load_yarepl()
     end
     pack.on_module('yarepl.nvim', 'yarepl')
 end
-load_yarepl()
 
--- gitsigns.nvim
-local function load_gitsigns()
+-- plugin: gitsigns.nvim
+do
     pack.add { 'https://github.com/lewis6991/gitsigns.nvim' }
 
     keymap('n', '<Leader>gp', '<cmd>Gitsigns preview_hunk<CR>', { desc = 'preview hunk' })
@@ -364,10 +361,9 @@ local function load_gitsigns()
     pack.on_cmd('gitsigns.nvim', 'Gitsigns')
     pack.on_module('gitsigns.nvim', 'gitsigns')
 end
-load_gitsigns()
 
--- diffview.nvim
-local function load_diffview()
+-- plugin: diffview.nvim
+do
     -- I don't use this plugin very often. I've thought about removing it,
     -- but it's still pretty useful, especially for showing side-by-side
     -- diffs in two panels. So, I decided to keep the plugin and its
@@ -377,10 +373,9 @@ local function load_diffview()
     pack.add { 'https://github.com/sindrets/diffview.nvim' }
     pack.on_cmd('diffview.nvim', { 'DiffviewOpen', 'DiffviewFileHistory' })
 end
-load_diffview()
 
--- grug-far.nvim
-local function load_grug_far()
+-- plugin: grug-far.nvim
+do
     pack.add { 'https://github.com/MagicDuck/grug-far.nvim' }
 
     local function grugfar(mode, wincmd, current_word, current_file)
@@ -434,10 +429,9 @@ local function load_grug_far()
 
     pack.on_module('grug-far.nvim', 'grug-far')
 end
-load_grug_far()
 
--- vim-gutentags
-local function load_vim_gutentags()
+-- plugin: vim-gutentags
+do
     pack.add { 'https://github.com/ludovicchabant/vim-gutentags' }
 
     vim.g.gutentags_add_ctrlp_root_markers = 0
@@ -455,4 +449,3 @@ local function load_vim_gutentags()
 
     pack.on_event('vim-gutentags', 'VeryLazy')
 end
-load_vim_gutentags()

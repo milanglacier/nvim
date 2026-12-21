@@ -1,7 +1,7 @@
 local pack = require 'pack'
 
--- nvim-cmp and completion sources
-local function load_nvim_cmp()
+-- plugin: nvim-cmp and completion sources
+do
     pack.add {
         'https://github.com/hrsh7th/nvim-cmp',
         'https://github.com/hrsh7th/cmp-buffer',
@@ -226,4 +226,3 @@ local function load_nvim_cmp()
     pack.on_event('nvim-cmp', { 'InsertEnter', 'CmdlineEnter' })
     pack.on_module('nvim-cmp', 'cmp')
 end
-load_nvim_cmp()

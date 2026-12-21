@@ -12,8 +12,8 @@ local function snacks(cmd)
     return string.format('<cmd>lua require("snacks").picker.%s<cr>', cmd)
 end
 
--- snacks.picker
-local function load_snacks_picker()
+-- plugin: snacks.picker
+do
     keymap('n', '<Leader>ff', snacks 'files { hidden = true }', opts_desc 'Find Files')
     keymap('n', '<Leader>fF', snacks 'files { hidden = true, ignored = true }', opts_desc 'Find Files No ignore')
     keymap('n', '<Leader>fg', snacks 'grep { hidden = true }', opts_desc 'Find Live Grep')
@@ -73,4 +73,3 @@ local function load_snacks_picker()
         },
     }
 end
-load_snacks_picker()

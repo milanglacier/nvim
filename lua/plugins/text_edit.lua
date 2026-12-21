@@ -3,8 +3,8 @@ local my_augroup = require('conf.builtin_extend').my_augroup
 local autocmd = vim.api.nvim_create_autocmd
 local keymap = vim.api.nvim_set_keymap
 
--- mini.nvim
-local function load_mini()
+-- plugin: mini.nvim
+do
     pack.add { 'https://github.com/nvim-mini/mini.nvim' }
 
     keymap('n', 'ys', '<Plug>(mini-surround-add)', {})
@@ -78,10 +78,9 @@ local function load_mini()
     pack.on_cmd('mini.nvim', 'Git')
     pack.on_module('mini.nvim', 'mini')
 end
-load_mini()
 
--- vim-sneak
-local function load_vim_sneak()
+-- plugin: vim-sneak
+do
     pack.add { 'https://github.com/justinmk/vim-sneak' }
 
     vim.g['sneak#label'] = 1
@@ -94,10 +93,9 @@ local function load_vim_sneak()
 
     pack.on_event('vim-sneak', 'VeryLazy')
 end
-load_vim_sneak()
 
--- vim-easy-align
-local function load_vim_easy_align()
+-- plugin: vim-easy-align
+do
     pack.add { 'https://github.com/junegunn/vim-easy-align' }
 
     keymap('x', 'ga', '<Plug>(EasyAlign)', {})
@@ -105,24 +103,21 @@ local function load_vim_easy_align()
 
     pack.on_event('vim-easy-align', 'VeryLazy')
 end
-load_vim_easy_align()
 
--- vim-repeat
-local function load_vim_repeat()
+-- plugin: vim-repeat
+do
     pack.add { 'https://github.com/tpope/vim-repeat' }
     pack.on_event('vim-repeat', 'VeryLazy')
 end
-load_vim_repeat()
 
--- vim-indent-object
-local function load_vim_indent_object()
+-- plugin: vim-indent-object
+do
     pack.add { 'https://github.com/michaeljsmith/vim-indent-object' }
     pack.on_event('vim-indent-object', 'VeryLazy')
 end
-load_vim_indent_object()
 
--- dsf.vim
-local function load_dsf()
+-- plugin: dsf.vim
+do
     pack.add { 'https://github.com/AndrewRadev/dsf.vim' }
 
     autocmd('FileType', {
@@ -147,10 +142,9 @@ local function load_dsf()
 
     pack.on_event('dsf.vim', 'VeryLazy')
 end
-load_dsf()
 
--- substitute.nvim
-local function load_substitute()
+-- plugin: substitute.nvim
+do
     pack.add { 'https://github.com/gbprod/substitute.nvim' }
 
     keymap('n', 'gs', "<cmd>lua require('substitute').operator()<cr>", { noremap = true })
@@ -164,10 +158,9 @@ local function load_substitute()
 
     pack.on_module('substitute.nvim', 'substitute')
 end
-load_substitute()
 
--- vim-matchup
-local function load_vim_matchup()
+-- plugin: vim-matchup
+do
     pack.add { 'https://github.com/andymass/vim-matchup' }
 
     -- disable builtin keymaps
@@ -179,17 +172,15 @@ local function load_vim_matchup()
 
     pack.on_event('vim-matchup', 'LazyFile')
 end
-load_vim_matchup()
 
--- vim-exchange
-local function load_vim_exchange()
+-- plugin: vim-exchange
+do
     pack.add { 'https://github.com/tommcdo/vim-exchange' }
     pack.on_event('vim-exchange', 'VeryLazy')
 end
-load_vim_exchange()
 
--- vim-textobj-user
-local function load_vim_textobj_user()
+-- plugin: vim-textobj-user
+do
     pack.add {
         'https://github.com/kana/vim-textobj-user',
         'https://github.com/D4KU/vim-textobj-chainmember',
@@ -215,10 +206,9 @@ local function load_vim_textobj_user()
 
     pack.on_event('vim-textobj-user', 'VeryLazy')
 end
-load_vim_textobj_user()
 
--- dial.nvim
-local function load_dial()
+-- plugin: dial.nvim
+do
     pack.add { 'https://github.com/monaqa/dial.nvim' }
 
     vim.keymap.set('n', '<C-a>', function()
@@ -268,10 +258,9 @@ local function load_dial()
 
     pack.on_module('dial.nvim', 'dial')
 end
-load_dial()
 
--- nvim-colorizer.lua
-local function load_nvim_colorizer()
+-- plugin: nvim-colorizer.lua
+do
     pack.add { 'https://github.com/catgoose/nvim-colorizer.lua' }
 
     pack.config('nvim-colorizer.lua', function()
@@ -283,10 +272,9 @@ local function load_nvim_colorizer()
 
     pack.on_event('nvim-colorizer.lua', 'LazyFile')
 end
-load_nvim_colorizer()
 
--- todo-comments.nvim
-local function load_todo_comments()
+-- plugin: todo-comments.nvim
+do
     pack.add { 'https://github.com/folke/todo-comments.nvim' }
 
     pack.config('todo-comments.nvim', function()
@@ -296,4 +284,3 @@ local function load_todo_comments()
 
     pack.on_event('todo-comments.nvim', 'LazyFile')
 end
-load_todo_comments()

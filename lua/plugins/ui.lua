@@ -10,8 +10,8 @@ local function opts(desc, callback)
     return { silent = true, desc = desc, noremap = true, callback = callback }
 end
 
--- snacks.notifier
-local function load_snacks_notifier()
+-- plugin: snacks.notifier
+do
     keymap('n', '<leader>fn', '<cmd>lua require("snacks.notifier").show_history()<cr>', opts 'Notification History')
     Milanglacier.snacks.opts.notifier = {
         enabled = true,
@@ -27,10 +27,9 @@ local function load_snacks_notifier()
         require('snacks').notifier.notify(...)
     end
 end
-load_snacks_notifier()
 
--- snacks.image: image buffer and picker previews
-local function load_snacks_image()
+-- plugin: snacks.image: image buffer and picker previews
+do
     local formats = { 'png', 'jpg', 'jpeg', 'gif', 'bmp', 'webp', 'tiff', 'heic', 'avif' }
 
     Milanglacier.snacks.opts.image = {
@@ -51,10 +50,9 @@ local function load_snacks_image()
         end,
     })
 end
-load_snacks_image()
 
--- lualine.nvim
-local function load_lualine()
+-- plugin: lualine.nvim
+do
     pack.add { 'https://github.com/nvim-lualine/lualine.nvim' }
 
     pack.config('lualine.nvim', function()
@@ -158,10 +156,9 @@ local function load_lualine()
 
     pack.on_event('lualine.nvim', 'VeryLazy')
 end
-load_lualine()
 
--- trouble.nvim
-local function load_trouble()
+-- plugin: trouble.nvim
+do
     pack.add { 'https://github.com/folke/trouble.nvim' }
 
     local ui = require 'conf.ui'
@@ -189,10 +186,9 @@ local function load_trouble()
     pack.on_cmd('trouble.nvim', 'Trouble')
     pack.on_module('trouble.nvim', 'trouble')
 end
-load_trouble()
 
--- which-key.nvim
-local function load_which_key()
+-- plugin: which-key.nvim
+do
     pack.add { 'https://github.com/folke/which-key.nvim' }
 
     pack.config('which-key.nvim', function()
@@ -272,10 +268,9 @@ local function load_which_key()
 
     pack.on_event('which-key.nvim', 'VeryLazy')
 end
-load_which_key()
 
--- indent-blankline.nvim
-local function load_indent_blankline()
+-- plugin: indent-blankline.nvim
+do
     pack.add { 'https://github.com/lukas-reineke/indent-blankline.nvim' }
 
     pack.config('indent-blankline.nvim', function()
@@ -306,10 +301,9 @@ local function load_indent_blankline()
 
     pack.on_event('indent-blankline.nvim', 'LazyFile')
 end
-load_indent_blankline()
 
--- nvim-web-devicons
-local function load_nvim_web_devicons()
+-- plugin: nvim-web-devicons
+do
     pack.add { 'https://github.com/kyazdani42/nvim-web-devicons' }
 
     pack.config('nvim-web-devicons', function()
@@ -318,4 +312,3 @@ local function load_nvim_web_devicons()
 
     pack.on_module('nvim-web-devicons', 'nvim-web-devicons')
 end
-load_nvim_web_devicons()

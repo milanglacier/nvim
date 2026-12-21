@@ -2,8 +2,8 @@ local pack = require 'pack'
 local autocmd = vim.api.nvim_create_autocmd
 local my_augroup = require('conf.builtin_extend').my_augroup
 
--- vimtex
-local function load_vimtex()
+-- plugin: vimtex
+do
     pack.add { 'https://github.com/lervag/vimtex' }
 
     vim.g.vimtex_mappings_enabled = 0
@@ -103,10 +103,9 @@ local function load_vimtex()
 
     pack.on_ft('vimtex', 'tex')
 end
-load_vimtex()
 
--- otter.nvim
-local function load_otter()
+-- plugin: otter.nvim
+do
     pack.add { 'https://github.com/jmbuhr/otter.nvim' }
 
     pack.config('otter.nvim', function()
@@ -120,4 +119,3 @@ local function load_otter()
 
     pack.on_ft('otter.nvim', 'quarto')
 end
-load_otter()

@@ -19,40 +19,40 @@ Disables several visual plugins to improve editor latency and startup time:
 diff --git a/lua/plugins/text_edit.lua b/lua/plugins/text_edit.lua
 --- a/lua/plugins/text_edit.lua
 +++ b/lua/plugins/text_edit.lua
-@@ -179,7 +179,7 @@ local function load_vim_matchup()
+@@ -160,7 +160,7 @@ end
  
-     pack.on_event('vim-matchup', 'LazyFile')
- end
--load_vim_matchup()
-+-- load_vim_matchup()
+ -- plugin: vim-matchup
+-do
++if false then
+     pack.add { 'https://github.com/andymass/vim-matchup' }
  
- -- vim-exchange
- local function load_vim_exchange()
+     -- disable builtin keymaps
+     vim.g.matchup_mappings_enabled = 0
 diff --git a/lua/plugins/treesitter.lua b/lua/plugins/treesitter.lua
 --- a/lua/plugins/treesitter.lua
 +++ b/lua/plugins/treesitter.lua
-@@ -237,7 +237,7 @@ local function load_rainbow_delimiters()
+@@ -221,7 +221,7 @@ end
  
-     pack.on_event('rainbow-delimiters.nvim', 'LazyFile')
- end
--load_rainbow_delimiters()
-+-- load_rainbow_delimiters()
+ -- plugin: rainbow-delimiters.nvim
+-do
++if false then
+     pack.add { 'https://github.com/HiPhish/rainbow-delimiters.nvim' }
  
- -- nvim-treesitter-context
- local function load_nvim_treesitter_context()
-@@ -256,7 +256,7 @@ local function load_nvim_treesitter_context()
-         pack.on_event('nvim-treesitter-context', 'LazyFile')
-     end
- end
--load_nvim_treesitter_context()
-+-- load_nvim_treesitter_context()
+     pack.config('rainbow-delimiters.nvim', function()
+         vim.g.rainbow_delimiters = {
+@@ -238,7 +238,7 @@ end
  
- -- nvim-treehopper
- local function load_nvim_treehopper()
+ -- plugin: nvim-treesitter-context
+-do
++if false then
+     pack.add { 'https://github.com/nvim-treesitter/nvim-treesitter-context' }
+ 
+     pack.config('nvim-treesitter-context', function()
+         require('treesitter-context').setup {
 diff --git a/lua/plugins/ui.lua b/lua/plugins/ui.lua
 --- a/lua/plugins/ui.lua
 +++ b/lua/plugins/ui.lua
-@@ -74,6 +74,12 @@ local function load_lualine()
+@@ -72,6 +72,12 @@ do
  
          lualine.setup {
              options = {
@@ -65,14 +65,14 @@ diff --git a/lua/plugins/ui.lua b/lua/plugins/ui.lua
                  icons_enabled = true,
                  theme = 'auto',
                  component_separators = { left = '', right = '' },
-@@ -306,7 +312,7 @@ local function load_indent_blankline()
+@@ -270,7 +276,7 @@ end
  
-     pack.on_event('indent-blankline.nvim', 'LazyFile')
- end
--load_indent_blankline()
-+-- load_indent_blankline()
+ -- plugin: indent-blankline.nvim
+-do
++if false then
+     pack.add { 'https://github.com/lukas-reineke/indent-blankline.nvim' }
  
- -- nvim-web-devicons
- local function load_nvim_web_devicons()
+     pack.config('indent-blankline.nvim', function()
+         require('ibl').setup {
 -- 
 2.52.0

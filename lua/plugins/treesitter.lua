@@ -70,8 +70,8 @@ local disable_textobj = { 'sql', 'tex', 'latex', 'markdown_inline', 'regex', 'ba
 TS_Parsers_Enabled_for_Text_Objs = setdiff(TS_Parsers, disable_textobj)
 table.insert(TS_Parsers_Enabled_for_Text_Objs, 'sh')
 
--- nvim-treesitter and nvim-treesitter-textobjects
-local function load_nvim_treesitter()
+-- plugin: nvim-treesitter and nvim-treesitter-textobjects
+do
     pack.add {
         { src = 'https://github.com/nvim-treesitter/nvim-treesitter', version = 'main' },
         { src = 'https://github.com/nvim-treesitter/nvim-treesitter-textobjects', version = 'main' },
@@ -219,10 +219,9 @@ local function load_nvim_treesitter()
         pack.on_cmd('nvim-treesitter', { 'TSUpdate', 'TSInstall' })
     end
 end
-load_nvim_treesitter()
 
--- rainbow-delimiters.nvim
-local function load_rainbow_delimiters()
+-- plugin: rainbow-delimiters.nvim
+do
     pack.add { 'https://github.com/HiPhish/rainbow-delimiters.nvim' }
 
     pack.config('rainbow-delimiters.nvim', function()
@@ -237,10 +236,9 @@ local function load_rainbow_delimiters()
 
     pack.on_event('rainbow-delimiters.nvim', 'LazyFile')
 end
-load_rainbow_delimiters()
 
--- nvim-treesitter-context
-local function load_nvim_treesitter_context()
+-- plugin: nvim-treesitter-context
+do
     pack.add { 'https://github.com/nvim-treesitter/nvim-treesitter-context' }
 
     pack.config('nvim-treesitter-context', function()
@@ -256,10 +254,9 @@ local function load_nvim_treesitter_context()
         pack.on_event('nvim-treesitter-context', 'LazyFile')
     end
 end
-load_nvim_treesitter_context()
 
--- nvim-treehopper
-local function load_nvim_treehopper()
+-- plugin: nvim-treehopper
+do
     pack.add { 'https://github.com/mfussenegger/nvim-treehopper' }
 
     keymap('n', 'g<CR>', '<cmd>lua require("tsht").nodes()<CR>o<ESC>', {
@@ -290,4 +287,3 @@ local function load_nvim_treehopper()
 
     pack.on_module('nvim-treehopper', 'tsht')
 end
-load_nvim_treehopper()

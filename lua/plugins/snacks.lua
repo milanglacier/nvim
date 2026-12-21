@@ -1,7 +1,7 @@
 local pack = require 'pack'
 
--- snacks.nvim
-local function load_snacks()
+-- plugin: snacks.nvim
+do
     -- FIXME:
     -- We are using our own fork instead of the original upstream
     -- (folke/snacks.nvim) because our PRs are still awaiting upstream
@@ -17,4 +17,3 @@ local function load_snacks()
 
     pack.on_module('snacks.nvim', 'snacks')
 end
-load_snacks()

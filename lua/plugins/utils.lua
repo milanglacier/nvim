@@ -1,22 +1,20 @@
 local pack = require 'pack'
 local keymap = vim.api.nvim_set_keymap
 
--- plenary.nvim
-local function load_plenary()
+-- plugin: plenary.nvim
+do
     pack.add { 'https://github.com/nvim-lua/plenary.nvim' }
     pack.on_module('plenary.nvim', 'plenary')
 end
-load_plenary()
 
--- nui.nvim
-local function load_nui()
+-- plugin: nui.nvim
+do
     pack.add { 'https://github.com/MunifTanjim/nui.nvim' }
     pack.on_module('nui.nvim', 'nui')
 end
-load_nui()
 
--- project.nvim
-local function load_project()
+-- plugin: project.nvim
+do
     pack.add { 'https://github.com/ahmedkhalf/project.nvim' }
 
     keymap('n', '<Leader>fp', '<cmd>FF projects<CR>', { noremap = true })
@@ -34,10 +32,9 @@ local function load_project()
 
     pack.load 'project.nvim'
 end
-load_project()
 
--- neo-tree.nvim
-local function load_neo_tree()
+-- plugin: neo-tree.nvim
+do
     pack.add { 'https://github.com/nvim-neo-tree/neo-tree.nvim' }
 
     keymap('n', '<leader>ef', '<cmd>Neotree toggle filesystem reveal<cr>', { desc = 'Explorer File' })
@@ -78,10 +75,9 @@ local function load_neo_tree()
         pack.on_cmd('neo-tree.nvim', 'Neotree')
     end
 end
-load_neo_tree()
 
--- winshift.nvim
-local function load_winshift()
+-- plugin: winshift.nvim
+do
     pack.add { 'https://github.com/sindrets/winshift.nvim' }
 
     keymap('n', '<Leader>wm', '<cmd>WinShift<CR>', { noremap = true, silent = true })
@@ -92,4 +88,3 @@ local function load_winshift()
 
     pack.on_cmd('winshift.nvim', 'WinShift')
 end
-load_winshift()

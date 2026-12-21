@@ -9,8 +9,8 @@ local opts_desc = function(desc)
     }
 end
 
--- telescope.nvim and extensions
-local function load_telescope()
+-- plugin: telescope.nvim and extensions
+do
     pack.add {
         'https://github.com/nvim-telescope/telescope.nvim',
         'https://github.com/nvim-telescope/telescope-fzf-native.nvim',
@@ -133,4 +133,3 @@ local function load_telescope()
     pack.on_cmd('telescope.nvim', 'Telescope')
     pack.on_module('telescope.nvim', 'telescope')
 end
-load_telescope()
