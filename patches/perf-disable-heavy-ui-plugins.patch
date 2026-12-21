@@ -19,7 +19,7 @@ Disables several visual plugins to improve editor latency and startup time:
 diff --git a/lua/plugins/text_edit.lua b/lua/plugins/text_edit.lua
 --- a/lua/plugins/text_edit.lua
 +++ b/lua/plugins/text_edit.lua
-@@ -142,6 +142,6 @@ end
+@@ -147,6 +147,6 @@ end
  
  -- plugin: vim-matchup
 -do
@@ -49,26 +49,26 @@ diff --git a/lua/plugins/treesitter.lua b/lua/plugins/treesitter.lua
 diff --git a/lua/plugins/ui.lua b/lua/plugins/ui.lua
 --- a/lua/plugins/ui.lua
 +++ b/lua/plugins/ui.lua
-@@ -57,6 +57,12 @@ do
+@@ -59,6 +59,12 @@ do
  
-     lualine.setup {
-         options = {
-+            refresh = {
-+                statusline = 300,
-+                tabline = 300,
-+                winbar = 300,
-+                refresh_time = 100, -- Refresh at most 10 times per second
-+            },
-             icons_enabled = true,
-             theme = 'auto',
-             component_separators = { left = '', right = '' },
-@@ -244,6 +244,6 @@ end
+         lualine.setup {
+             options = {
++                refresh = {
++                    statusline = 300,
++                    tabline = 300,
++                    winbar = 300,
++                    refresh_time = 100, -- Refresh at most 10 times per second
++                },
+                 icons_enabled = true,
+                 theme = 'auto',
+                 component_separators = { left = '', right = '' },
+@@ -247,6 +247,6 @@ end
  
  -- plugin: indent-blankline.nvim
 -do
 +if false then
-     vim.pack.add({ 'https://github.com/lukas-reineke/indent-blankline.nvim' }, { confirm = false })
- 
-     require('ibl').setup {
+     -- Skip after/plugin/commands.lua at startup because it requires ibl eagerly.
+     vim.pack.add({ 'https://github.com/lukas-reineke/indent-blankline.nvim' }, {
+         confirm = false,
 -- 
 2.52.0

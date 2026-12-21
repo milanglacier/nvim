@@ -1,4 +1,5 @@
 local keymap = vim.api.nvim_set_keymap
+local pm = require 'plugin_manager'
 
 local M = {}
 
@@ -212,15 +213,21 @@ end
 
 -- plugin: LuaSnip and friendly-snippets
 do
+    -- Skip loading plugin/luasnip.lua at startup because its BufWinEnter
+    -- autocmd pulls in all LuaSnip loaders on the very first buffer.
     vim.pack.add({
         'https://github.com/L3MON4D3/LuaSnip',
         'https://github.com/rafamadriz/friendly-snippets',
-    }, { confirm = false })
+    }, { confirm = false, load = function() end })
 
-    require('luasnip.loaders.from_vscode').lazy_load()
-    require('luasnip.loaders.from_vscode').lazy_load {
-        paths = { vim.fn.stdpath 'config' .. '/snippets' },
-    }
+    pm.on_event('InsertEnter', function()
+        vim.cmd.packadd 'LuaSnip'
+        vim.cmd.packadd 'friendly-snippets'
+        require('luasnip.loaders.from_vscode').lazy_load()
+        require('luasnip.loaders.from_vscode').lazy_load {
+            paths = { vim.fn.stdpath 'config' .. '/snippets' },
+        }
+    end, { desc = 'Load LuaSnip VSCode snippets' })
 end
 
 -- Expose icons before loading frontend modules

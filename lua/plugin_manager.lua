@@ -26,6 +26,35 @@ M.build_hooks = setmetatable({}, {
 })
 
 local augroup = vim.api.nvim_create_augroup('user_pack_hooks', { clear = true })
+local lazy_augroup = vim.api.nvim_create_augroup('user_pack_lazy', { clear = true })
+
+---@param event string | string[]
+---@param callback fun(ev: vim.api.keyset.create_autocmd.callback_args)
+---@param opts? { pattern?: string | string[], desc?: string, nested?: boolean }
+function M.on_event(event, callback, opts)
+    opts = opts or {}
+    vim.api.nvim_create_autocmd(event, {
+        group = lazy_augroup,
+        once = true,
+        pattern = opts.pattern,
+        desc = opts.desc,
+        nested = opts.nested,
+        callback = callback,
+    })
+end
+
+---@param fn fun()
+---@return fun()
+function M.run_once(fn)
+    local has_run = false
+    return function()
+        if has_run then
+            return
+        end
+        has_run = true
+        fn()
+    end
+end
 
 vim.api.nvim_create_autocmd('PackChanged', {
     group = augroup,

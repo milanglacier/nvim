@@ -1,6 +1,7 @@
 local autocmd = vim.api.nvim_create_autocmd
 local my_augroup = require('conf.builtin_extend').my_augroup
 local keymap = vim.api.nvim_set_keymap
+local pm = require 'plugin_manager'
 
 ---@param desc? string
 ---@param callback? fun()
@@ -43,100 +44,102 @@ end
 do
     vim.pack.add({ 'https://github.com/nvim-lualine/lualine.nvim' }, { confirm = false })
 
-    local lualine = require 'lualine'
-    local diagnostics_sources = require('lualine.components.diagnostics.sources').sources
-    local confui = require 'conf.ui'
+    pm.on_event({ 'BufReadPre', 'BufNewFile', 'BufAdd' }, function()
+        local lualine = require 'lualine'
+        local diagnostics_sources = require('lualine.components.diagnostics.sources').sources
+        local confui = require 'conf.ui'
 
-    diagnostics_sources.get_diagnostics_in_current_root_dir = confui.get_diagnostics_in_current_root_dir
+        diagnostics_sources.get_diagnostics_in_current_root_dir = confui.get_diagnostics_in_current_root_dir
 
-    -- HACK: see lualine.nvim issue #1201, Illegal character from fzf
-    -- may hang lualine. We disable lualine from trying to get the
-    -- content from current selected item from fzf to avoid invalid
-    -- character.
-    require('lualine.extensions.fzf').sections.lualine_y = {}
+        -- HACK: see lualine.nvim issue #1201, Illegal character from fzf
+        -- may hang lualine. We disable lualine from trying to get the
+        -- content from current selected item from fzf to avoid invalid
+        -- character.
+        require('lualine.extensions.fzf').sections.lualine_y = {}
 
-    lualine.setup {
-        options = {
-            icons_enabled = true,
-            theme = 'auto',
-            component_separators = { left = '', right = '' },
-            section_separators = { left = '', right = '' },
-            always_divide_middle = false,
-            always_show_tabline = false,
-            disabled_filetypes = {
-                winbar = {
-                    'aerial',
-                    'NvimTree',
-                    'neo-tree',
-                    'starter',
-                    'Trouble',
-                    'qf',
-                    'NeogitStatus',
-                    'NeogitCommitMessage',
-                    'NeogitPopup',
-                    'dap-view',
-                    'dap-view-term',
-                    'dap-repl',
+        lualine.setup {
+            options = {
+                icons_enabled = true,
+                theme = 'auto',
+                component_separators = { left = '', right = '' },
+                section_separators = { left = '', right = '' },
+                always_divide_middle = false,
+                always_show_tabline = false,
+                disabled_filetypes = {
+                    winbar = {
+                        'aerial',
+                        'NvimTree',
+                        'neo-tree',
+                        'starter',
+                        'Trouble',
+                        'qf',
+                        'NeogitStatus',
+                        'NeogitCommitMessage',
+                        'NeogitPopup',
+                        'dap-view',
+                        'dap-view-term',
+                        'dap-repl',
+                    },
+                    statusline = {
+                        'starter',
+                    },
                 },
-                statusline = {
-                    'starter',
+            },
+            sections = {
+                lualine_a = { 'mode' },
+                lualine_b = {
+                    'branch',
+                    confui.project_name,
+                    confui.get_workspace_diff,
+                },
+                lualine_c = { { 'filename', path = 1, symbols = confui.file_status_symbol }, { 'searchcount' } }, -- relative path
+                lualine_x = {
+                    confui.macro_status,
+                    { 'diagnostics', sources = { 'get_diagnostics_in_current_root_dir' } },
+                    confui.encoding,
+                    confui.fileformat,
+                    'filetype',
+                },
+                lualine_y = { 'progress' },
+                lualine_z = { 'location' },
+            },
+            tabline = {
+                lualine_a = {
+                    { 'filetype', icon_only = true },
+                },
+                lualine_b = {
+                    { 'tabs', mode = 2, max_length = vim.o.columns },
                 },
             },
-        },
-        sections = {
-            lualine_a = { 'mode' },
-            lualine_b = {
-                'branch',
-                confui.project_name,
-                confui.get_workspace_diff,
+            winbar = {
+                lualine_a = {
+                    { 'filetype', icon_only = true },
+                    { 'filename', path = 0, symbols = confui.file_status_symbol },
+                },
+                lualine_c = { confui.winbar_symbol },
+                lualine_x = {
+                    function()
+                        return ' '
+                    end,
+                    -- this is to avoid annoying highlight (high contrast color)
+                    -- when no winbar_symbol, diagnostics and diff is available.
+                    { 'diagnostics', sources = { 'nvim_diagnostic' } },
+                    'diff',
+                },
             },
-            lualine_c = { { 'filename', path = 1, symbols = confui.file_status_symbol }, { 'searchcount' } }, -- relative path
-            lualine_x = {
-                confui.macro_status,
-                { 'diagnostics', sources = { 'get_diagnostics_in_current_root_dir' } },
-                confui.encoding,
-                confui.fileformat,
-                'filetype',
+            inactive_winbar = {
+                lualine_a = {
+                    { 'filetype', icon_only = true },
+                    { 'filename', path = 0, symbols = confui.file_status_symbol },
+                },
+                lualine_x = {
+                    { 'diagnostics', sources = { 'nvim_diagnostic' } },
+                    'diff',
+                },
             },
-            lualine_y = { 'progress' },
-            lualine_z = { 'location' },
-        },
-        tabline = {
-            lualine_a = {
-                { 'filetype', icon_only = true },
-            },
-            lualine_b = {
-                { 'tabs', mode = 2, max_length = vim.o.columns },
-            },
-        },
-        winbar = {
-            lualine_a = {
-                { 'filetype', icon_only = true },
-                { 'filename', path = 0, symbols = confui.file_status_symbol },
-            },
-            lualine_c = { confui.winbar_symbol },
-            lualine_x = {
-                function()
-                    return ' '
-                end,
-                -- this is to avoid annoying highlight (high contrast color)
-                -- when no winbar_symbol, diagnostics and diff is available.
-                { 'diagnostics', sources = { 'nvim_diagnostic' } },
-                'diff',
-            },
-        },
-        inactive_winbar = {
-            lualine_a = {
-                { 'filetype', icon_only = true },
-                { 'filename', path = 0, symbols = confui.file_status_symbol },
-            },
-            lualine_x = {
-                { 'diagnostics', sources = { 'nvim_diagnostic' } },
-                'diff',
-            },
-        },
-        extensions = { 'aerial', 'neo-tree', 'quickfix', 'toggleterm', 'fzf' },
-    }
+            extensions = { 'aerial', 'neo-tree', 'quickfix', 'toggleterm', 'fzf' },
+        }
+    end, { desc = 'Set up lualine' })
 end
 
 -- plugin: trouble.nvim
@@ -244,29 +247,36 @@ end
 
 -- plugin: indent-blankline.nvim
 do
-    vim.pack.add({ 'https://github.com/lukas-reineke/indent-blankline.nvim' }, { confirm = false })
+    -- Skip after/plugin/commands.lua at startup because it requires ibl eagerly.
+    vim.pack.add({ 'https://github.com/lukas-reineke/indent-blankline.nvim' }, {
+        confirm = false,
+        load = function() end,
+    })
 
-    require('ibl').setup {
-        indent = {
-            char = '┆',
-        },
-        scope = {
-            show_start = false,
-            show_end = false,
-            priority = 1,
-            highlight = { 'Type' },
-            include = {
-                node_type = {
-                    ['*'] = { 'if_statement', 'for_statement', 'while_statement' },
-                    -- TODO: Honestly, I only care about CURRENT INDENTATION
-                    -- LEVEL. I have no idea why the author reimplemented
-                    -- everything. the concept of "scope" is particularly
-                    -- baffling. it brings nothing but leads to a lot of
-                    -- annoyoing things. Thus, I need to add more nodes to be
-                    -- considered as scope to mimic "CURRENT INDENTATION LEVEL"
-                    -- behavior.
+    pm.on_event({ 'BufReadPre', 'BufNewFile' }, function()
+        vim.cmd.packadd 'indent-blankline.nvim'
+        require('ibl').setup {
+            indent = {
+                char = '┆',
+            },
+            scope = {
+                show_start = false,
+                show_end = false,
+                priority = 1,
+                highlight = { 'Type' },
+                include = {
+                    node_type = {
+                        ['*'] = { 'if_statement', 'for_statement', 'while_statement' },
+                        -- TODO: Honestly, I only care about CURRENT INDENTATION
+                        -- LEVEL. I have no idea why the author reimplemented
+                        -- everything. the concept of "scope" is particularly
+                        -- baffling. it brings nothing but leads to a lot of
+                        -- annoyoing things. Thus, I need to add more nodes to be
+                        -- considered as scope to mimic "CURRENT INDENTATION LEVEL"
+                        -- behavior.
+                    },
                 },
             },
-        },
-    }
+        }
+    end, { desc = 'Set up indent-blankline' })
 end

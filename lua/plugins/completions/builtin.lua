@@ -2,6 +2,7 @@ local M = {}
 local my_augroup = require('conf.builtin_extend').my_augroup
 local autocmd = vim.api.nvim_create_autocmd
 local keymap = vim.api.nvim_set_keymap
+local pm = require 'plugin_manager'
 
 if Milanglacier.completion_frontend == 'builtin' then
     if vim.fn.has 'nvim-0.12' == 1 then
@@ -31,27 +32,22 @@ if Milanglacier.completion_frontend == 'builtin' then
         })
     end
 elseif Milanglacier.completion_frontend == 'mini' then
-    autocmd('InsertEnter', {
-        group = my_augroup,
-        once = true,
-        callback = function()
-            require('mini.completion').setup {
-                -- don't let mini modify my completeopt
-                set_vim_settings = false,
-                delay = { signature = 1e7 }, -- disable signature help
-                lsp_completion = { auto_setup = false, source_func = 'completefunc' },
-                mappings = {
-                    -- disable default mapping
-                    force_twostep = '',
-                    force_fallback = '',
-                    scroll_down = '',
-                    scroll_up = '',
-                },
-            }
-            vim.o.completefunc = 'v:lua.MiniCompletion.completefunc_lsp'
-        end,
-        desc = 'Enable mini auto completion',
-    })
+    pm.on_event('InsertEnter', function()
+        require('mini.completion').setup {
+            -- don't let mini modify my completeopt
+            set_vim_settings = false,
+            delay = { signature = 1e7 }, -- disable signature help
+            lsp_completion = { auto_setup = false, source_func = 'completefunc' },
+            mappings = {
+                -- disable default mapping
+                force_twostep = '',
+                force_fallback = '',
+                scroll_down = '',
+                scroll_up = '',
+            },
+        }
+        vim.o.completefunc = 'v:lua.MiniCompletion.completefunc_lsp'
+    end, { desc = 'Enable mini auto completion' })
 end
 
 autocmd('FileType', {
@@ -66,29 +62,23 @@ autocmd('FileType', {
     end,
 })
 
-autocmd('CmdlineEnter', {
-    group = my_augroup,
-    nested = true,
-    once = true,
-    callback = function()
-        require('mini.cmdline').setup {
-            autocomplete = {
-                delay = 0,
-            },
-            autopeek = { enable = false },
-        }
-        -- Manually trigger the CmdlineEnter autocmd from the
-        -- MiniCmdline group. This is necessary because
-        -- mini.cmdline is being lazy-loaded during the
-        -- CmdlineEnter event itself. To ensure it works
-        -- immediately, we must manually invoke the relevant
-        -- autocmd.
-        vim.api.nvim_exec_autocmds('CmdlineEnter', {
-            group = 'MiniCmdline',
-        })
-    end,
-    desc = 'Enable mini cmdline completion',
-})
+pm.on_event('CmdlineEnter', function()
+    require('mini.cmdline').setup {
+        autocomplete = {
+            delay = 0,
+        },
+        autopeek = { enable = false },
+    }
+    -- Manually trigger the CmdlineEnter autocmd from the
+    -- MiniCmdline group. This is necessary because
+    -- mini.cmdline is being lazy-loaded during the
+    -- CmdlineEnter event itself. To ensure it works
+    -- immediately, we must manually invoke the relevant
+    -- autocmd.
+    vim.api.nvim_exec_autocmds('CmdlineEnter', {
+        group = 'MiniCmdline',
+    })
+end, { nested = true, desc = 'Enable mini cmdline completion' })
 
 local function keycode(keys)
     return vim.api.nvim_replace_termcodes(keys, true, false, true)

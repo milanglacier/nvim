@@ -7,8 +7,6 @@ do
         'https://github.com/MunifTanjim/nui.nvim',
         'https://github.com/kyazdani42/nvim-web-devicons',
     }, { confirm = false })
-
-    require('nvim-web-devicons').setup {}
 end
 
 -- plugin: project.nvim

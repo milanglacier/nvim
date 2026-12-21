@@ -1,6 +1,7 @@
 local my_augroup = require('conf.builtin_extend').my_augroup
 local autocmd = vim.api.nvim_create_autocmd
 local keymap = vim.api.nvim_set_keymap
+local pm = require 'plugin_manager'
 
 -- plugin: mini.nvim
 do
@@ -19,7 +20,9 @@ do
         { desc = 'Remove Trailing Spaces' }
     )
 
-    require('mini.pairs').setup {}
+    pm.on_event('InsertEnter', function()
+        require('mini.pairs').setup {}
+    end, { desc = 'Set up mini.pairs' })
 
     require('mini.comment').setup {}
 
@@ -43,20 +46,22 @@ do
         n_lines = 200,
     }
 
-    require('mini.surround').setup {
-        mappings = {
-            add = '<Plug>(mini-surround-add)',
-            delete = '<Plug>(mini-surround-delete)',
-            find = '<Plug>(mini-surround-find)',
-            find_left = '<Plug>(mini-surround-find_left)',
-            highlight = '<Plug>(mini-surround-highlight)',
-            replace = '<Plug>(mini-surround-replace)',
-            -- Disable mini.nvim's extended mappings to prevent
-            -- potential confusion.
-            suffix_last = '',
-            suffix_next = '',
-        },
-    }
+    pm.on_event({ 'BufReadPre', 'BufNewFile', 'InsertEnter' }, function()
+        require('mini.surround').setup {
+            mappings = {
+                add = '<Plug>(mini-surround-add)',
+                delete = '<Plug>(mini-surround-delete)',
+                find = '<Plug>(mini-surround-find)',
+                find_left = '<Plug>(mini-surround-find_left)',
+                highlight = '<Plug>(mini-surround-highlight)',
+                replace = '<Plug>(mini-surround-replace)',
+                -- Disable mini.nvim's extended mappings to prevent
+                -- potential confusion.
+                suffix_last = '',
+                suffix_next = '',
+            },
+        }
+    end, { desc = 'Set up mini.surround' })
 
     require('mini.move').setup {
         mappings = {
@@ -181,60 +186,64 @@ end
 
 -- plugin: dial.nvim
 do
-    vim.pack.add({ 'https://github.com/monaqa/dial.nvim' }, { confirm = false })
+    -- Skip plugin/dial.lua at startup because it eagerly requires dial.map.
+    vim.pack.add({ 'https://github.com/monaqa/dial.nvim' }, {
+        confirm = false,
+        load = function() end,
+    })
 
-    vim.keymap.set('n', '<C-a>', function()
-        require('dial.map').manipulate('increment', 'normal')
-    end, { desc = 'increment' })
-    vim.keymap.set('n', '<C-x>', function()
-        require('dial.map').manipulate('decrement', 'normal')
-    end, { desc = 'decrement' })
-    vim.keymap.set('x', '<C-a>', function()
-        require('dial.map').manipulate('increment', 'visual')
-    end, { desc = 'increment' })
-    vim.keymap.set('x', '<C-x>', function()
-        require('dial.map').manipulate('decrement', 'visual')
-    end, { desc = 'decrement' })
-    vim.keymap.set('x', 'g<C-a>', function()
-        require('dial.map').manipulate('increment', 'gvisual')
-    end, { desc = 'ordered increment' })
-    vim.keymap.set('x', 'g<C-x>', function()
-        require('dial.map').manipulate('decrement', 'gvisual')
-    end, { desc = 'ordered decrement' })
+    local setup_dial = pm.run_once(function()
+        vim.cmd.packadd 'dial.nvim'
+        local augend = require 'dial.augend'
+        local universal = {
+            augend.integer.alias.decimal_int, -- nonnegative decimal number (0, 1, 2, 3, ...)
+            augend.integer.alias.hex, -- nonnegative hex number  (0x01, 0x1a1f, etc.)
+            augend.date.alias['%Y-%m-%d'], -- date (2022/02/19, etc.)
+            augend.date.alias['%m/%d/%Y'], -- date (02/19/2022, etc.)
+            augend.date.alias['%Y年%-m月%-d日'],
+            augend.date.alias['%H:%M'],
+            augend.date.alias['%H:%M:%S'],
+            augend.constant.alias.bool, -- boolean value (true <-> false)
+            augend.constant.new { elements = { 'and', 'or' } },
+            augend.constant.new { elements = { 'True', 'False' } },
+            augend.constant.new { elements = { 'TRUE', 'FALSE' } },
+            augend.constant.new { elements = { '&&', '||' }, word = false },
+            augend.constant.new { elements = { '&', '|' }, word = false },
+            augend.date.new {
+                pattern = '%Y-%m-%d %H:%M',
+                default_kind = 'sec',
+            },
+        }
+        require('dial.config').augends:register_group {
+            default = universal,
+        }
+    end)
 
-    local augend = require 'dial.augend'
-    local universal = {
-        augend.integer.alias.decimal_int, -- nonnegative decimal number (0, 1, 2, 3, ...)
-        augend.integer.alias.hex, -- nonnegative hex number  (0x01, 0x1a1f, etc.)
-        augend.date.alias['%Y-%m-%d'], -- date (2022/02/19, etc.)
-        augend.date.alias['%m/%d/%Y'], -- date (02/19/2022, etc.)
-        augend.date.alias['%Y年%-m月%-d日'],
-        augend.date.alias['%H:%M'],
-        augend.date.alias['%H:%M:%S'],
-        augend.constant.alias.bool, -- boolean value (true <-> false)
-        augend.constant.new { elements = { 'and', 'or' } },
-        augend.constant.new { elements = { 'True', 'False' } },
-        augend.constant.new { elements = { 'TRUE', 'FALSE' } },
-        augend.constant.new { elements = { '&&', '||' }, word = false },
-        augend.constant.new { elements = { '&', '|' }, word = false },
-        augend.date.new {
-            pattern = '%Y-%m-%d %H:%M',
-            default_kind = 'sec',
-        },
-    }
-    require('dial.config').augends:register_group {
-        default = universal,
-    }
+    local function manipulate(direction, mode)
+        return function()
+            setup_dial()
+            require('dial.map').manipulate(direction, mode)
+        end
+    end
+
+    vim.keymap.set('n', '<C-a>', manipulate('increment', 'normal'), { desc = 'increment' })
+    vim.keymap.set('n', '<C-x>', manipulate('decrement', 'normal'), { desc = 'decrement' })
+    vim.keymap.set('x', '<C-a>', manipulate('increment', 'visual'), { desc = 'increment' })
+    vim.keymap.set('x', '<C-x>', manipulate('decrement', 'visual'), { desc = 'decrement' })
+    vim.keymap.set('x', 'g<C-a>', manipulate('increment', 'gvisual'), { desc = 'ordered increment' })
+    vim.keymap.set('x', 'g<C-x>', manipulate('decrement', 'gvisual'), { desc = 'ordered decrement' })
 end
 
 -- plugin: nvim-colorizer.lua
 do
     vim.pack.add({ 'https://github.com/catgoose/nvim-colorizer.lua' }, { confirm = false })
 
-    require('colorizer').setup {
-        enable_short_hex = false,
-        enable_named_colors = false,
-    }
+    pm.on_event({ 'BufReadPre', 'BufNewFile' }, function()
+        require('colorizer').setup {
+            enable_short_hex = false,
+            enable_named_colors = false,
+        }
+    end, { desc = 'Set up nvim-colorizer' })
 end
 
 -- plugin: todo-comments.nvim

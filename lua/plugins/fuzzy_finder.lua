@@ -166,16 +166,19 @@ end
 
 if Milanglacier.fuzzy_finder == 'telescope' then
     M.actions = telescope
-    require 'plugins.fuzzy_finders.telescope'
+    M.ensure_setup = require('plugins.fuzzy_finders.telescope').setup
 elseif Milanglacier.fuzzy_finder == 'fzf' then
     M.actions = fzf
-    require 'plugins.fuzzy_finders.fzf'
+    M.ensure_setup = require('plugins.fuzzy_finders.fzf').setup
 else
     M.actions = snacks
     require 'plugins.fuzzy_finders.snacks'
 end
 
 command('FF', function(args)
+    if M.ensure_setup then
+        M.ensure_setup()
+    end
     local fn = M.actions[args.args]
     if type(fn) == 'function' then
         fn()

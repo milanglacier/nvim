@@ -2,6 +2,7 @@ local keymap = vim.api.nvim_set_keymap
 local autocmd = vim.api.nvim_create_autocmd
 local my_augroup = require('conf.builtin_extend').my_augroup
 local bufmap = vim.api.nvim_buf_set_keymap
+local pm = require 'plugin_manager'
 
 -- plugin: mason.nvim: an installer for a bunch of CLI tools (e.g. LSP, linters)
 do
@@ -289,7 +290,11 @@ end
 
 -- plugin: gitsigns.nvim
 do
-    vim.pack.add({ 'https://github.com/lewis6991/gitsigns.nvim' }, { confirm = false })
+    -- Skip plugin/gitsigns.lua at startup because it calls gitsigns.setup() immediately.
+    vim.pack.add({ 'https://github.com/lewis6991/gitsigns.nvim' }, {
+        confirm = false,
+        load = function() end,
+    })
 
     keymap('n', '<Leader>gp', '<cmd>Gitsigns preview_hunk<CR>', { desc = 'preview hunk' })
     keymap('n', '<Leader>gv', '<cmd>Gitsigns preview_hunk_inline<CR>', { desc = 'preview hunk as virtual text' })
@@ -328,7 +333,10 @@ do
     keymap('v', 'ih', '<esc><cmd>Gitsigns select_hunk<CR>', {})
     keymap('o', 'ih', ':<C-U>Gitsigns select_hunk<CR>', {})
 
-    require('gitsigns').setup { update_debounce = 200 }
+    pm.on_event({ 'BufReadPre', 'BufNewFile' }, function()
+        vim.cmd.packadd 'gitsigns.nvim'
+        require('gitsigns').setup { update_debounce = 200 }
+    end, { desc = 'Set up gitsigns' })
 end
 
 -- plugin: diffview.nvim
