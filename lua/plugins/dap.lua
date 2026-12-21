@@ -6,8 +6,8 @@ local myaugroup = require('conf.builtin_extend').my_augroup
 -- plugin: nvim-dap
 do
     vim.pack.add({
-        'https://github.com/mfussenegger/nvim-dap',
-        'https://github.com/mfussenegger/nvim-dap-python',
+        'https://codeberg.org/mfussenegger/nvim-dap',
+        'https://codeberg.org/mfussenegger/nvim-dap-python',
         'https://github.com/leoluz/nvim-dap-go',
         'https://github.com/igorlfs/nvim-dap-view',
         'https://github.com/theHamsta/nvim-dap-virtual-text',

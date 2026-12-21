@@ -113,7 +113,7 @@
     },
     "nvim-dap": {
       "rev": "844fb68fb8716fb85e68e133668f4f195ac7aa5f",
-      "src": "https://github.com/mfussenegger/nvim-dap"
+      "src": "https://codeberg.org/mfussenegger/nvim-dap"
     },
     "nvim-dap-go": {
       "rev": "b4421153ead5d726603b02743ea40cf26a51ed5f",
@@ -121,7 +121,7 @@
     },
     "nvim-dap-python": {
       "rev": "1808458eba2b18f178f990e01376941a42c7f93b",
-      "src": "https://github.com/mfussenegger/nvim-dap-python"
+      "src": "https://codeberg.org/mfussenegger/nvim-dap-python"
     },
     "nvim-dap-view": {
       "rev": "e5a14a9dbbf8ffe53b590adcc097a8e7f3dd4d60",
