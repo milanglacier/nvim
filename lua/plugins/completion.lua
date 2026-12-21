@@ -70,7 +70,7 @@ M.source_icons = {
 }
 
 -- minuet-ai.nvim
-do
+local function load_minuet_ai()
     pack.add { 'https://github.com/milanglacier/minuet-ai.nvim' }
 
     keymap('i', [[<A-z>z]], '<cmd>Minuet duet predict<CR>', {})
@@ -211,14 +211,16 @@ do
     pack.on_cmd('minuet-ai.nvim', 'Minuet')
     pack.on_module('minuet-ai.nvim', 'minuet')
 end
+load_minuet_ai()
 
 -- cmp-nvim-tags
-do
+local function load_cmp_nvim_tags()
     pack.add { 'https://github.com/quangnguyen30192/cmp-nvim-tags' }
 end
+load_cmp_nvim_tags()
 
 -- LuaSnip and friendly-snippets
-do
+local function load_luasnip()
     pack.add {
         'https://github.com/L3MON4D3/LuaSnip',
         'https://github.com/rafamadriz/friendly-snippets',
@@ -234,6 +236,7 @@ do
 
     pack.on_module('LuaSnip', 'luasnip')
 end
+load_luasnip()
 
 -- Completion frontend
 if Milanglacier.completion_frontend == 'blink' then

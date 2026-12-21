@@ -5,7 +5,7 @@ local autocmd = vim.api.nvim_create_autocmd
 local myaugroup = require('conf.builtin_extend').my_augroup
 
 -- nvim-dap
-do
+local function load_nvim_dap()
     pack.add {
         'https://github.com/mfussenegger/nvim-dap',
         'https://github.com/mfussenegger/nvim-dap-python',
@@ -130,3 +130,4 @@ do
     pack.on_ft('nvim-dap', { 'python', 'go' })
     pack.on_module('nvim-dap', 'dap')
 end
+load_nvim_dap()

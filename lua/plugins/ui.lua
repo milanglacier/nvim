@@ -11,7 +11,7 @@ local function opts(desc, callback)
 end
 
 -- snacks.notifier
-do
+local function load_snacks_notifier()
     keymap('n', '<leader>fn', '<cmd>lua require("snacks.notifier").show_history()<cr>', opts 'Notification History')
     Milanglacier.snacks.opts.notifier = {
         enabled = true,
@@ -27,9 +27,10 @@ do
         require('snacks').notifier.notify(...)
     end
 end
+load_snacks_notifier()
 
 -- snacks.image: image buffer and picker previews
-do
+local function load_snacks_image()
     local formats = { 'png', 'jpg', 'jpeg', 'gif', 'bmp', 'webp', 'tiff', 'heic', 'avif' }
 
     Milanglacier.snacks.opts.image = {
@@ -50,9 +51,10 @@ do
         end,
     })
 end
+load_snacks_image()
 
 -- lualine.nvim
-do
+local function load_lualine()
     pack.add { 'https://github.com/nvim-lualine/lualine.nvim' }
 
     pack.config('lualine.nvim', function()
@@ -156,9 +158,10 @@ do
 
     pack.on_event('lualine.nvim', 'VeryLazy')
 end
+load_lualine()
 
 -- trouble.nvim
-do
+local function load_trouble()
     pack.add { 'https://github.com/folke/trouble.nvim' }
 
     local ui = require 'conf.ui'
@@ -186,9 +189,10 @@ do
     pack.on_cmd('trouble.nvim', 'Trouble')
     pack.on_module('trouble.nvim', 'trouble')
 end
+load_trouble()
 
 -- which-key.nvim
-do
+local function load_which_key()
     pack.add { 'https://github.com/folke/which-key.nvim' }
 
     pack.config('which-key.nvim', function()
@@ -268,9 +272,10 @@ do
 
     pack.on_event('which-key.nvim', 'VeryLazy')
 end
+load_which_key()
 
 -- indent-blankline.nvim
-do
+local function load_indent_blankline()
     pack.add { 'https://github.com/lukas-reineke/indent-blankline.nvim' }
 
     pack.config('indent-blankline.nvim', function()
@@ -301,9 +306,10 @@ do
 
     pack.on_event('indent-blankline.nvim', 'LazyFile')
 end
+load_indent_blankline()
 
 -- nvim-web-devicons
-do
+local function load_nvim_web_devicons()
     pack.add { 'https://github.com/kyazdani42/nvim-web-devicons' }
 
     pack.config('nvim-web-devicons', function()
@@ -312,3 +318,4 @@ do
 
     pack.on_module('nvim-web-devicons', 'nvim-web-devicons')
 end
+load_nvim_web_devicons()

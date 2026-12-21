@@ -9,7 +9,7 @@ local opts_desc = function(desc)
 end
 
 -- fzf-lua
-do
+local function load_fzf_lua()
     pack.add { 'https://github.com/ibhagwan/fzf-lua' }
 
     keymap('n', '<Leader>ff', '<cmd>FzfLua files<cr>', opts_desc 'Fzf Files')
@@ -189,3 +189,4 @@ do
     pack.on_cmd('fzf-lua', 'FzfLua')
     pack.on_module('fzf-lua', 'fzf-lua')
 end
+load_fzf_lua()

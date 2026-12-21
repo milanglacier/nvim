@@ -49,7 +49,7 @@ command('GetWordAndSentenceUnderPoint', get_word_and_sentence_under_point, {})
 command('GetVisualRegionAndSentenceUnderPoint', get_visual_region_and_sentenec_under_point, {})
 
 -- orgmode
-do
+local function load_orgmode()
     pack.add { 'https://github.com/nvim-orgmode/orgmode' }
 
     keymap('n', '<Leader>oa', '', {
@@ -233,3 +233,4 @@ do
     pack.on_ft('orgmode', 'org')
     pack.on_module('orgmode', 'orgmode')
 end
+load_orgmode()

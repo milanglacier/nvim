@@ -219,7 +219,7 @@ command('DiagnosticInlineToggle', function()
 end, {})
 
 -- nvim-lspconfig
-do
+local function load_nvim_lspconfig()
     pack.add { 'https://github.com/neovim/nvim-lspconfig' }
 
     -- referenced from LazyVim Issue #6456 and commit 75a3809. Ensure
@@ -240,9 +240,10 @@ do
 
     pack.on_event('nvim-lspconfig', 'LazyFile')
 end
+load_nvim_lspconfig()
 
 -- aerial.nvim: lsp symbols, symbol outline, etc.
-do
+local function load_aerial()
     pack.add { 'https://github.com/stevearc/aerial.nvim' }
 
     pack.config('aerial.nvim', function()
@@ -257,9 +258,10 @@ do
     pack.on_cmd('aerial.nvim', 'AerialToggle')
     pack.on_module('aerial.nvim', 'aerial')
 end
+load_aerial()
 
 -- nvim-navic
-do
+local function load_nvim_navic()
     pack.add { 'https://github.com/SmiteshP/nvim-navic' }
 
     autocmd('LspAttach', {
@@ -291,9 +293,10 @@ do
 
     pack.on_module('nvim-navic', 'nvim-navic')
 end
+load_nvim_navic()
 
 -- lazydev.nvim
-do
+local function load_lazydev()
     pack.add { 'https://github.com/folke/lazydev.nvim' }
 
     pack.config('lazydev.nvim', function()
@@ -306,3 +309,4 @@ do
 
     pack.on_ft('lazydev.nvim', 'lua')
 end
+load_lazydev()
