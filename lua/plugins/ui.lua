@@ -1,5 +1,6 @@
 local autocmd = vim.api.nvim_create_autocmd
-local my_augroup = require('conf.builtin_extend').my_augroup
+local augroup = vim.api.nvim_create_augroup
+local which_key_filetype_group = augroup('MyWhichKeyFiletypeGroups', {})
 local keymap = vim.api.nvim_set_keymap
 local pm = require 'plugin_manager'
 
@@ -47,9 +48,9 @@ do
     pm.on_event({ 'BufReadPre', 'BufNewFile', 'BufAdd' }, function()
         local lualine = require 'lualine'
         local diagnostics_sources = require('lualine.components.diagnostics.sources').sources
-        local confui = require 'conf.ui'
+        local ext_ui = require 'ext.ui'
 
-        diagnostics_sources.get_diagnostics_in_current_root_dir = confui.get_diagnostics_in_current_root_dir
+        diagnostics_sources.get_diagnostics_in_current_root_dir = ext_ui.get_diagnostics_in_current_root_dir
 
         -- HACK: see lualine.nvim issue #1201, Illegal character from fzf
         -- may hang lualine. We disable lualine from trying to get the
@@ -89,15 +90,15 @@ do
                 lualine_a = { 'mode' },
                 lualine_b = {
                     'branch',
-                    confui.project_name,
-                    confui.get_workspace_diff,
+                    ext_ui.project_name,
+                    ext_ui.get_workspace_diff,
                 },
-                lualine_c = { { 'filename', path = 1, symbols = confui.file_status_symbol }, { 'searchcount' } }, -- relative path
+                lualine_c = { { 'filename', path = 1, symbols = ext_ui.file_status_symbol }, { 'searchcount' } }, -- relative path
                 lualine_x = {
-                    confui.macro_status,
+                    ext_ui.macro_status,
                     { 'diagnostics', sources = { 'get_diagnostics_in_current_root_dir' } },
-                    confui.encoding,
-                    confui.fileformat,
+                    ext_ui.encoding,
+                    ext_ui.fileformat,
                     'filetype',
                 },
                 lualine_y = { 'progress' },
@@ -114,9 +115,9 @@ do
             winbar = {
                 lualine_a = {
                     { 'filetype', icon_only = true },
-                    { 'filename', path = 0, symbols = confui.file_status_symbol },
+                    { 'filename', path = 0, symbols = ext_ui.file_status_symbol },
                 },
-                lualine_c = { confui.winbar_symbol },
+                lualine_c = { ext_ui.winbar_symbol },
                 lualine_x = {
                     function()
                         return ' '
@@ -130,7 +131,7 @@ do
             inactive_winbar = {
                 lualine_a = {
                     { 'filetype', icon_only = true },
-                    { 'filename', path = 0, symbols = confui.file_status_symbol },
+                    { 'filename', path = 0, symbols = ext_ui.file_status_symbol },
                 },
                 lualine_x = {
                     { 'diagnostics', sources = { 'nvim_diagnostic' } },
@@ -146,7 +147,7 @@ end
 do
     vim.pack.add({ 'https://github.com/folke/trouble.nvim' }, { confirm = false })
 
-    local ui = require 'conf.ui'
+    local ui = require 'ext.ui'
     keymap('n', '<leader>xw', '<cmd>Trouble diagnostics_workspaces toggle<cr>', opts 'Workspace Diagnostics')
     keymap('n', '<leader>xd', '<cmd>Trouble diagnostics toggle filter.buf=0<cr>', opts 'Document Diagnostics')
     keymap('n', '<leader>xl', '<cmd>TroubleToggle loclist<cr>', opts 'Open loclist')
@@ -209,7 +210,7 @@ do
     }
 
     autocmd('FileType', {
-        group = my_augroup,
+        group = which_key_filetype_group,
         pattern = 'org',
         desc = 'add which key description for org',
         callback = function()
@@ -222,7 +223,7 @@ do
     })
 
     autocmd('FileType', {
-        group = my_augroup,
+        group = which_key_filetype_group,
         pattern = 'tex',
         desc = 'add which key description for tex',
         callback = function()
@@ -237,7 +238,7 @@ do
 
     autocmd('FileType', {
         pattern = { 'quarto', 'markdown', 'rmd', 'python', 'r', 'sh', 'REPL' },
-        group = my_augroup,
+        group = which_key_filetype_group,
         desc = 'Add which key description for REPL',
         callback = function()
             which_key.add(keymap_for_repl)

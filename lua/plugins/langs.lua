@@ -1,5 +1,5 @@
 local autocmd = vim.api.nvim_create_autocmd
-local my_augroup = require('conf.builtin_extend').my_augroup
+local augroup = vim.api.nvim_create_augroup
 
 -- plugin: vimtex
 do
@@ -24,7 +24,7 @@ do
 
     autocmd('FileType', {
         pattern = 'tex',
-        group = my_augroup,
+        group = augroup('MyVimtexKeymaps', {}),
         desc = 'set keymap for tex',
         callback = function()
             local bufmap = function(mode, lhs, rhs, desc)

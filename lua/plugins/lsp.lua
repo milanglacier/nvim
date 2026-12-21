@@ -39,7 +39,7 @@ local opts = function(options)
 end
 
 local bufmap = vim.api.nvim_buf_set_keymap
-local my_augroup = require('conf.builtin_extend').my_augroup
+local augroup = vim.api.nvim_create_augroup
 local autocmd = vim.api.nvim_create_autocmd
 local bufcmd = vim.api.nvim_buf_create_user_command
 local command = vim.api.nvim_create_user_command
@@ -108,7 +108,7 @@ local attach_keymaps = function(args)
 end
 
 autocmd('LspAttach', {
-    group = my_augroup,
+    group = augroup('MyLspKeymaps', {}),
     callback = attach_keymaps,
     desc = 'Attach lsp keymaps',
 })
@@ -134,7 +134,7 @@ end
 vim.o.tagfunc = 'v:lua.TAGFUNC_FALLBACK_IMMEDIATELY'
 
 autocmd('LspAttach', {
-    group = my_augroup,
+    group = augroup('MyLspDisableSemanticTokens', {}),
     callback = function(args)
         local client = vim.lsp.get_client_by_id(args.data.client_id)
         ---@diagnostic disable-next-line
@@ -252,7 +252,7 @@ do
     }
 
     autocmd('LspAttach', {
-        group = my_augroup,
+        group = augroup('MyNavicAttach', {}),
         callback = function(args)
             local bufnr = args.buf
             local client = vim.lsp.get_client_by_id(args.data.client_id)

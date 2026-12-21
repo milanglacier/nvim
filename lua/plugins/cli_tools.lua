@@ -1,6 +1,6 @@
 local keymap = vim.api.nvim_set_keymap
 local autocmd = vim.api.nvim_create_autocmd
-local my_augroup = require('conf.builtin_extend').my_augroup
+local augroup = vim.api.nvim_create_augroup
 local bufmap = vim.api.nvim_buf_set_keymap
 local pm = require 'plugin_manager'
 
@@ -138,7 +138,7 @@ do
 
     autocmd('FileType', {
         pattern = { 'quarto', 'markdown', 'rmd', 'python', 'sh', 'REPL', 'r' },
-        group = my_augroup,
+        group = augroup('MyYareplKeymaps', {}),
         desc = 'set up REPL keymap',
         callback = function()
             local repl = ft_to_repl[vim.bo.filetype]

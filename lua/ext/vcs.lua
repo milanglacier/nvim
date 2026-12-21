@@ -2,7 +2,7 @@ local M = {}
 local keymap = vim.api.nvim_set_keymap
 local bufmap = vim.api.nvim_buf_set_keymap
 local autocmd = vim.api.nvim_create_autocmd
-local my_augroup = require('conf.builtin_extend').my_augroup
+local augroup = vim.api.nvim_create_augroup
 
 -- referenced from https://github.com/echasnovski/nvim
 M.open_lazygit = function()
@@ -59,7 +59,7 @@ M.mini_git_setup = function()
 
     -- bind show_at_cursor command to CR for git filetype
     autocmd('FileType', {
-        group = my_augroup,
+        group = augroup('MyMiniGitKeymaps', {}),
         pattern = { 'git', 'diff' },
         callback = function()
             bufmap(0, 'n', '<CR>', '<Cmd>lua MiniGit.show_at_cursor()<CR>', { desc = 'MiniGit DWIM' })
@@ -98,7 +98,7 @@ local function open_path_at_cursor()
 end
 
 autocmd('FileType', {
-    group = my_augroup,
+    group = augroup('MyDiffOpenFileKeymap', {}),
     pattern = { 'diff' },
     callback = function()
         bufmap(0, 'n', 'g<cr>', '', {

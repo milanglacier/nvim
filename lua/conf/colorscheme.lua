@@ -277,10 +277,10 @@ switch_colorscheme_with_day_night()
 
 local set_hl = vim.api.nvim_set_hl
 local autocmd = vim.api.nvim_create_autocmd
-local my_augroup = require('conf.builtin_extend').my_augroup
+local augroup = vim.api.nvim_create_augroup
 
 autocmd('ColorScheme', {
-    group = my_augroup,
+    group = augroup('MyCursorHighlight', {}),
     callback = function()
         set_hl(0, 'Cursor', { reverse = true })
     end,

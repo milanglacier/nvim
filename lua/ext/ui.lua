@@ -1,7 +1,8 @@
 local M = {}
 
 local autocmd = vim.api.nvim_create_autocmd
-local my_augroup = require('conf.builtin_extend').my_augroup
+local augroup = vim.api.nvim_create_augroup
+local git_workspace_diff_group = augroup('MyGitWorkspaceDiff', {})
 
 local git_workspace_diff_setup = function()
     local function is_a_git_dir()
@@ -65,7 +66,7 @@ local git_workspace_diff_setup = function()
     end
 
     autocmd('BufEnter', {
-        group = my_augroup,
+        group = git_workspace_diff_group,
         desc = 'Init the git diff',
         callback = function()
             vim.defer_fn(function()
@@ -75,7 +76,7 @@ local git_workspace_diff_setup = function()
         end,
     })
     autocmd('BufWritePost', {
-        group = my_augroup,
+        group = git_workspace_diff_group,
         desc = 'Update the git diff',
         callback = function()
             vim.defer_fn(function()
@@ -175,7 +176,7 @@ M.treesitter_winbar_symbol = function()
     if rest_length > 5 then
         local size = math.floor(rest_length * 0.8)
 
-        ts_status = require('conf.treesitter-statusline').statusline {
+        ts_status = require('ext.treesitter_statusline').statusline {
             indicator_size = size,
             separator = '  ',
         } or ''

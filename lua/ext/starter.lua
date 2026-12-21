@@ -1,7 +1,7 @@
 local autocmd = vim.api.nvim_create_autocmd
 local set_hl = vim.api.nvim_set_hl
 local api = vim.api
-local starter_group = api.nvim_create_augroup('Starter', {})
+local starter_group = api.nvim_create_augroup('MyStarter', {})
 
 set_hl(0, 'StarterVerse', { link = 'Title' })
 set_hl(0, 'StarterQuote', { link = 'SpecialChar' })

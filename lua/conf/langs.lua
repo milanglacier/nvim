@@ -1,11 +1,13 @@
 local M = {}
 
 local autocmd = vim.api.nvim_create_autocmd
-local my_augroup = require('conf.builtin_extend').my_augroup
+local augroup = vim.api.nvim_create_augroup
+local filetype_options_group = augroup('MyFiletypeOptions', {})
+local lsp_python_path_group = augroup('MyLspPythonPath', {})
 local bufmap = vim.api.nvim_buf_set_keymap
 
 autocmd('FileType', {
-    group = my_augroup,
+    group = filetype_options_group,
     pattern = { 'r', 'rmd', 'quarto' },
     desc = 'set r, rmd, and quarto keyword pattern to include .',
     callback = function()
@@ -14,7 +16,7 @@ autocmd('FileType', {
 })
 
 autocmd('FileType', {
-    group = my_augroup,
+    group = filetype_options_group,
     pattern = { 'nix' },
     desc = 'set nix keyword pattern to include -',
     callback = function()
@@ -23,7 +25,7 @@ autocmd('FileType', {
 })
 
 autocmd('FileType', {
-    group = my_augroup,
+    group = filetype_options_group,
     pattern = 'go',
     desc = 'set buffer opts for go',
     callback = function()
@@ -33,7 +35,7 @@ autocmd('FileType', {
 })
 
 autocmd('FileType', {
-    group = my_augroup,
+    group = filetype_options_group,
     pattern = 'sql',
     desc = 'set commentstring for sql',
     callback = function()
@@ -42,7 +44,7 @@ autocmd('FileType', {
 })
 
 autocmd('FileType', {
-    group = my_augroup,
+    group = filetype_options_group,
     pattern = 'sql',
     desc = 'disable sql omnifunc',
     callback = function()
@@ -69,7 +71,7 @@ local function set_python_path(path)
 end
 
 autocmd('User', {
-    group = my_augroup,
+    group = lsp_python_path_group,
     desc = 'set python path',
     pattern = 'PythonEnvActivate',
     callback = function(event)
@@ -78,7 +80,7 @@ autocmd('User', {
 })
 
 autocmd('User', {
-    group = my_augroup,
+    group = lsp_python_path_group,
     pattern = 'CondaEnvActivate',
     desc = 'set python path',
     callback = function(event)
@@ -88,12 +90,12 @@ autocmd('User', {
 
 autocmd('FileType', {
     pattern = { 'python', 'markdown', 'quarto', 'rmd' },
-    group = my_augroup,
+    group = augroup('MyEditInlineKeymap', {}),
     desc = 'Add edit inline keymap',
     callback = function()
         bufmap(0, 'n', "<LocalLeader>'", '', {
             desc = 'Edit inline string (typically inline SQL)or code block in a dedicated temporary buffer',
-            callback = require('conf.edit_inline').edit_inline,
+            callback = require('ext.edit_inline').edit_inline,
         })
     end,
 })

@@ -1,5 +1,5 @@
 local M = {}
-local my_augroup = require('conf.builtin_extend').my_augroup
+local augroup = vim.api.nvim_create_augroup
 local autocmd = vim.api.nvim_create_autocmd
 local keymap = vim.api.nvim_set_keymap
 local pm = require 'plugin_manager'
@@ -15,7 +15,7 @@ if Milanglacier.completion_frontend == 'builtin' then
         -- For Neovim 0.11, use `vim.lsp.completion.enable` instead of
         -- `vim.o.autocomplete`.
         autocmd('LspAttach', {
-            group = my_augroup,
+            group = augroup('MyBuiltinLspCompletion', {}),
             callback = function(args)
                 local client_id = args.data.client_id
                 local bufnr = args.buf
@@ -51,7 +51,7 @@ elseif Milanglacier.completion_frontend == 'mini' then
 end
 
 autocmd('FileType', {
-    group = my_augroup,
+    group = augroup('MyDisableCompletionInPicker', {}),
     pattern = { 'snacks_picker_input' },
     desc = 'Disable autocompletion',
     callback = function()

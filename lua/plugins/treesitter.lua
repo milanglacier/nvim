@@ -1,5 +1,6 @@
 local autocmd = vim.api.nvim_create_autocmd
-local my_augroup = require('conf.builtin_extend').my_augroup
+local augroup = vim.api.nvim_create_augroup
+local treesitter_highlight_group = augroup('MyTreesitterHighlight', {})
 local keymap = vim.api.nvim_set_keymap
 
 ---@param base_set string[]
@@ -119,7 +120,7 @@ do
 
     autocmd('FileType', {
         pattern = TS_Parsers_Enabled_for_Text_Objs,
-        group = my_augroup,
+        group = augroup('MyTreesitterTextObjects', {}),
         desc = 'Enable treesitter textobjects',
         callback = function()
             for k, obj in pairs(selectors) do
@@ -175,7 +176,7 @@ do
 
     autocmd('FileType', {
         pattern = TS_Parsers_Enabled_for_Highlight,
-        group = my_augroup,
+        group = treesitter_highlight_group,
         desc = 'Enable treesitter highlight',
         callback = function()
             vim.treesitter.start()
@@ -184,21 +185,21 @@ do
 
     autocmd('FileType', {
         pattern = { 'quarto', 'rmd' },
-        group = my_augroup,
+        group = treesitter_highlight_group,
         desc = 'Enable regex highlight with treesitter',
         command = 'setlocal syntax=on',
     })
 
     autocmd('FileType', {
         pattern = TS_Parsers_Enabled_for_Fold,
-        group = my_augroup,
+        group = augroup('MyTreesitterFold', {}),
         desc = 'Use treesitter fold',
         command = 'setlocal foldmethod=expr foldexpr=v:lua.vim.treesitter.foldexpr()',
     })
 
     autocmd('FileType', {
         pattern = TS_Parsers_Enabled_for_Indent,
-        group = my_augroup,
+        group = augroup('MyTreesitterIndent', {}),
         desc = 'Enable treesitter indent',
         command = "setlocal indentexpr=v:lua.require'nvim-treesitter'.indentexpr()",
     })

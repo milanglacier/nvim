@@ -1,7 +1,7 @@
 local keymap = vim.api.nvim_set_keymap
 local bufmap = vim.api.nvim_buf_set_keymap
 local autocmd = vim.api.nvim_create_autocmd
-local myaugroup = require('conf.builtin_extend').my_augroup
+local augroup = vim.api.nvim_create_augroup
 
 -- plugin: nvim-dap
 do
@@ -94,7 +94,7 @@ do
     vim.fn.sign_define('DapBreakpointCondition', { text = '', texhl = 'TodoFgFIX' })
 
     autocmd('FileType', {
-        group = myaugroup,
+        group = augroup('MyDapViewKeymaps', {}),
         pattern = { 'dap-view', 'dap-repl', 'dap-view-term' },
         desc = 'set dapview keymap',
         callback = function()

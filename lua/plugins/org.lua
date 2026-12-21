@@ -1,4 +1,5 @@
-local my_augroup = require('conf.builtin_extend').my_augroup
+local augroup = vim.api.nvim_create_augroup
+local org_settings_group = augroup('MyOrgSettings', {})
 local autocmd = vim.api.nvim_create_autocmd
 local keymap = vim.api.nvim_set_keymap
 local command = vim.api.nvim_create_user_command
@@ -8,14 +9,14 @@ local pm = require 'plugin_manager'
 autocmd('FileType', {
     pattern = 'org',
     desc = 'set cursorline for org filetype',
-    group = my_augroup,
+    group = org_settings_group,
     command = 'setlocal cursorline',
 })
 
 autocmd('FileType', {
     pattern = 'org',
     desc = 'Set org mode keymap',
-    group = my_augroup,
+    group = org_settings_group,
     callback = function()
         -- The backslash key is easier to type than the vertical bar
         bufmap(0, 'n', ']\\', 'f|', { noremap = true })

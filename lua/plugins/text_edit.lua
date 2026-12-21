@@ -1,4 +1,4 @@
-local my_augroup = require('conf.builtin_extend').my_augroup
+local augroup = vim.api.nvim_create_augroup
 local autocmd = vim.api.nvim_create_autocmd
 local keymap = vim.api.nvim_set_keymap
 local pm = require 'plugin_manager'
@@ -74,7 +74,7 @@ do
     }
 
     -- setup mini.git
-    require('conf.vcs').mini_git_setup()
+    require('ext.vcs').mini_git_setup()
 end
 
 -- plugin: vim-sneak
@@ -115,7 +115,7 @@ do
     vim.pack.add({ 'https://github.com/AndrewRadev/dsf.vim' }, { confirm = false })
 
     autocmd('FileType', {
-        group = my_augroup,
+        group = augroup('MyDsfTextObjects', {}),
         pattern = { 'rmd', 'quarto' },
         callback = function()
             local bufmap = vim.api.nvim_buf_set_keymap

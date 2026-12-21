@@ -25,8 +25,8 @@ M.build_hooks = setmetatable({}, {
     end,
 })
 
-local augroup = vim.api.nvim_create_augroup('user_pack_hooks', { clear = true })
-local lazy_augroup = vim.api.nvim_create_augroup('user_pack_lazy', { clear = true })
+local augroup = vim.api.nvim_create_augroup('MyPackHooks', { clear = true })
+local lazy_augroup = vim.api.nvim_create_augroup('MyPackLazy', { clear = true })
 
 ---@param event string | string[]
 ---@param callback fun(ev: vim.api.keyset.create_autocmd.callback_args)
