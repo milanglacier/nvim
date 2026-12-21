@@ -1,5 +1,3 @@
-local pack = require 'pack'
-
 local enabled_lsps = {
     'r_language_server',
     'pyrefly',
@@ -220,47 +218,38 @@ end, {})
 
 -- nvim-lspconfig
 do
-    pack.add { 'https://github.com/neovim/nvim-lspconfig' }
+    vim.pack.add({ 'https://github.com/neovim/nvim-lspconfig' }, { confirm = false })
 
-    -- referenced from LazyVim Issue #6456 and commit 75a3809. Ensure
-    -- `nvim-lspconfig` is properly lazy-loaded, and prevent unexpected
-    -- behavior when restoring a session.
-    pack.config(
-        'nvim-lspconfig',
-        vim.schedule_wrap(function()
-            setup_lspconfig()
-            for _, lsp in ipairs(enabled_lsps) do
-                local executable = lsp_to_executable[lsp] or lsp
-                if vim.fn.executable(executable) == 1 then
-                    vim.lsp.enable(lsp)
-                end
-            end
-        end)
-    )
-
-    pack.on_event('nvim-lspconfig', 'LazyFile')
+    setup_lspconfig()
+    for _, lsp in ipairs(enabled_lsps) do
+        local executable = lsp_to_executable[lsp] or lsp
+        if vim.fn.executable(executable) == 1 then
+            vim.lsp.enable(lsp)
+        end
+    end
 end
 
 -- aerial.nvim: lsp symbols, symbol outline, etc.
 do
-    pack.add { 'https://github.com/stevearc/aerial.nvim' }
+    vim.pack.add({ 'https://github.com/stevearc/aerial.nvim' }, { confirm = false })
 
-    pack.config('aerial.nvim', function()
-        require('aerial').setup {
-            backends = { 'lsp', 'treesitter', 'markdown' },
-            close_automatic_events = { 'unsupported' },
-            filter_kind = false,
-            show_guides = true,
-        }
-    end)
-
-    pack.on_cmd('aerial.nvim', 'AerialToggle')
-    pack.on_module('aerial.nvim', 'aerial')
+    require('aerial').setup {
+        backends = { 'lsp', 'treesitter', 'markdown' },
+        close_automatic_events = { 'unsupported' },
+        filter_kind = false,
+        show_guides = true,
+    }
 end
 
 -- nvim-navic
 do
-    pack.add { 'https://github.com/SmiteshP/nvim-navic' }
+    vim.pack.add({ 'https://github.com/SmiteshP/nvim-navic' }, { confirm = false })
+
+    require('nvim-navic').setup {
+        -- don't update winbar symbols on CursorMoved event to improve
+        -- performance.
+        lazy_update_context = true,
+    }
 
     autocmd('LspAttach', {
         group = my_augroup,
@@ -280,29 +269,15 @@ do
         end,
         desc = 'Attach navic',
     })
-
-    pack.config('nvim-navic', function()
-        require('nvim-navic').setup {
-            -- don't update winbar symbols on CursorMoved event to improve
-            -- performance.
-            lazy_update_context = true,
-        }
-    end)
-
-    pack.on_module('nvim-navic', 'nvim-navic')
 end
 
 -- lazydev.nvim
 do
-    pack.add { 'https://github.com/folke/lazydev.nvim' }
+    vim.pack.add({ 'https://github.com/folke/lazydev.nvim' }, { confirm = false })
 
-    pack.config('lazydev.nvim', function()
-        require('lazydev').setup {
-            library = {
-                { path = '${3rd}/luv/library', words = { 'vim%.uv' } },
-            },
-        }
-    end)
-
-    pack.on_ft('lazydev.nvim', 'lua')
+    require('lazydev').setup {
+        library = {
+            { path = '${3rd}/luv/library', words = { 'vim%.uv' } },
+        },
+    }
 end

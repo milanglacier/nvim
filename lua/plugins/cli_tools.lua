@@ -1,4 +1,3 @@
-local pack = require 'pack'
 local keymap = vim.api.nvim_set_keymap
 local autocmd = vim.api.nvim_create_autocmd
 local my_augroup = require('conf.builtin_extend').my_augroup
@@ -6,14 +5,8 @@ local bufmap = vim.api.nvim_buf_set_keymap
 
 -- mason.nvim: an installer for a bunch of CLI tools (e.g. LSP, linters)
 do
-    pack.add { 'https://github.com/mason-org/mason.nvim' }
-
-    pack.config('mason.nvim', function()
-        require('mason').setup()
-    end)
-
-    pack.on_cmd('mason.nvim', { 'Mason', 'MasonInstall', 'MasonUpdate', 'MasonUninstall' })
-    pack.on_module('mason.nvim', { 'mason', 'mason-registry' })
+    vim.pack.add({ 'https://github.com/mason-org/mason.nvim' }, { confirm = false })
+    require('mason').setup()
 end
 
 -- jupytext.nvim
@@ -25,38 +18,29 @@ do
     -- GitHub Action is configured to perform a daily fast-forward merge
     -- with the upstream repository. This ensures that our fork remains
     -- consistently up to date.
-    pack.add { { src = 'https://github.com/milanglacier/jupytext.nvim', version = 'dev' } }
+    vim.pack.add({ { src = 'https://github.com/milanglacier/jupytext.nvim', version = 'dev' } }, { confirm = false })
 
-    pack.config('jupytext.nvim', function()
-        local jupytext = require 'jupytext'
-        jupytext.setup {
-            format = 'py:percent',
-            -- fall back to python when the notebook has no kernelspec
-            -- language to detect the filetype from
-            filetype = function(...)
-                local ft = jupytext.get_filetype(...)
-                if ft == nil or ft == '' then
-                    return 'python'
-                end
-                return ft
-            end,
-            -- prevent jupytext.nvim create too many autocmds in non-ipynb
-            -- file which is too intrusive
-            autosync = false,
-        }
-    end)
-
-    if vim.fn.argc(-1) > 0 then
-        -- load jupytext early when opening a file from the cmdline
-        pack.load 'jupytext.nvim'
-    else
-        pack.on_event('jupytext.nvim', { 'VeryLazy', 'LazyFile' })
-    end
+    local jupytext = require 'jupytext'
+    jupytext.setup {
+        format = 'py:percent',
+        -- fall back to python when the notebook has no kernelspec
+        -- language to detect the filetype from
+        filetype = function(...)
+            local ft = jupytext.get_filetype(...)
+            if ft == nil or ft == '' then
+                return 'python'
+            end
+            return ft
+        end,
+        -- prevent jupytext.nvim create too many autocmds in non-ipynb
+        -- file which is too intrusive
+        autosync = false,
+    }
 end
 
 -- yarepl.nvim
 do
-    pack.add { 'https://github.com/milanglacier/yarepl.nvim' }
+    vim.pack.add({ 'https://github.com/milanglacier/yarepl.nvim' }, { confirm = false })
 
     ----- Set Aichat Keymap ------
     keymap('n', '<Leader>cs', '<Plug>(yarepl-start-aichat)', {
@@ -227,94 +211,85 @@ do
         end,
     })
 
-    pack.config('yarepl.nvim', function()
-        local yarepl = require 'yarepl'
-        local codex = require 'yarepl.extensions.codex'
-        local pi = require 'yarepl.extensions.pi'
+    local yarepl = require 'yarepl'
+    local codex = require 'yarepl.extensions.codex'
+    local pi = require 'yarepl.extensions.pi'
 
-        -- Set the $EDITOR env var to use `nvr` (neovim-remote). This
-        -- ensures that external commands, such as Codex's <C-g> shortcut,
-        -- open buffers back into the current Neovim instance instead of
-        -- spawning a nested one.
-        if vim.fn.executable 'nvr' == 1 then
-            vim.env.EDITOR = 'nvr -cc tabnew --remote-wait'
-        end
-
-        yarepl.setup {
-            source_command_hint = { enabled = true },
-            metas = {
-                codex = codex.create_codex_meta(),
-                pi = pi.create_pi_meta(),
-                python = false,
-                R = false,
-                radian = { cmd = 'R' },
-                shell = {
-                    cmd = vim.o.shell,
-                    wincmd = function(bufnr, name)
-                        local winid = vim.api.nvim_open_win(bufnr, true, {
-                            -- Position the terminal window at the
-                            -- bottom-right corner, relative to the
-                            -- statusline.
-                            relative = 'laststatus',
-                            row = 0,
-                            col = math.floor(vim.o.columns * 0.75),
-                            width = math.floor(vim.o.columns * 0.5),
-                            height = math.floor(vim.o.lines * 0.4),
-                            style = 'minimal',
-                            title = name,
-                            border = 'rounded',
-                            title_pos = 'center',
-                        })
-                        vim.wo[winid].winbar = '%t'
-                    end,
-                    formatter = 'bracketed_pasting',
-                },
-            },
-        }
-
-        require('yarepl.extensions.code_cell').register_text_objects {
-            {
-                key = 'c',
-                start_pattern = '```.+',
-                end_pattern = '^```$',
-                ft = { 'rmd', 'quarto', 'markdown' },
-                desc = 'markdown code cells',
-            },
-            {
-                key = '<Leader>c',
-                start_pattern = '^# ?%%%%.*',
-                end_pattern = '^# ?%%%%.*',
-                ft = { 'r', 'python' },
-                desc = 'r/python code cells',
-            },
-            {
-                key = 'm',
-                start_pattern = '# COMMAND ---',
-                end_pattern = '# COMMAND ---',
-                ft = { 'r', 'python' },
-                desc = 'databricks code cells',
-            },
-            {
-                key = 'm',
-                start_pattern = '-- COMMAND ---',
-                end_pattern = '-- COMMAND ---',
-                ft = { 'sql' },
-                desc = 'databricks code cells',
-            },
-        }
-    end)
-
-    if vim.fn.argc(-1) > 0 then
-        pack.load 'yarepl.nvim'
-    else
-        pack.on_event('yarepl.nvim', 'VeryLazy')
+    -- Set the $EDITOR env var to use `nvr` (neovim-remote). This
+    -- ensures that external commands, such as Codex's <C-g> shortcut,
+    -- open buffers back into the current Neovim instance instead of
+    -- spawning a nested one.
+    if vim.fn.executable 'nvr' == 1 then
+        vim.env.EDITOR = 'nvr -cc tabnew --remote-wait'
     end
-    pack.on_module('yarepl.nvim', 'yarepl')
+
+    yarepl.setup {
+        source_command_hint = { enabled = true },
+        metas = {
+            codex = codex.create_codex_meta(),
+            pi = pi.create_pi_meta(),
+            python = false,
+            R = false,
+            radian = { cmd = 'R' },
+            shell = {
+                cmd = vim.o.shell,
+                wincmd = function(bufnr, name)
+                    local winid = vim.api.nvim_open_win(bufnr, true, {
+                        -- Position the terminal window at the
+                        -- bottom-right corner, relative to the
+                        -- statusline.
+                        relative = 'laststatus',
+                        row = 0,
+                        col = math.floor(vim.o.columns * 0.75),
+                        width = math.floor(vim.o.columns * 0.5),
+                        height = math.floor(vim.o.lines * 0.4),
+                        style = 'minimal',
+                        title = name,
+                        border = 'rounded',
+                        title_pos = 'center',
+                    })
+                    vim.wo[winid].winbar = '%t'
+                end,
+                formatter = 'bracketed_pasting',
+            },
+        },
+    }
+
+    require('yarepl.extensions.code_cell').register_text_objects {
+        {
+            key = 'c',
+            start_pattern = '```.+',
+            end_pattern = '^```$',
+            ft = { 'rmd', 'quarto', 'markdown' },
+            desc = 'markdown code cells',
+        },
+        {
+            key = '<Leader>c',
+            start_pattern = '^# ?%%%%.*',
+            end_pattern = '^# ?%%%%.*',
+            ft = { 'r', 'python' },
+            desc = 'r/python code cells',
+        },
+        {
+            key = 'm',
+            start_pattern = '# COMMAND ---',
+            end_pattern = '# COMMAND ---',
+            ft = { 'r', 'python' },
+            desc = 'databricks code cells',
+        },
+        {
+            key = 'm',
+            start_pattern = '-- COMMAND ---',
+            end_pattern = '-- COMMAND ---',
+            ft = { 'sql' },
+            desc = 'databricks code cells',
+        },
+    }
 end
 
 -- gitsigns.nvim
 do
-    pack.add { 'https://github.com/lewis6991/gitsigns.nvim' }
+    vim.pack.add({ 'https://github.com/lewis6991/gitsigns.nvim' }, { confirm = false })
 
     keymap('n', '<Leader>gp', '<cmd>Gitsigns preview_hunk<CR>', { desc = 'preview hunk' })
     keymap('n', '<Leader>gv', '<cmd>Gitsigns preview_hunk_inline<CR>', { desc = 'preview hunk as virtual text' })
@@ -353,13 +328,7 @@ do
     keymap('v', 'ih', '<esc><cmd>Gitsigns select_hunk<CR>', {})
     keymap('o', 'ih', ':<C-U>Gitsigns select_hunk<CR>', {})
 
-    pack.config('gitsigns.nvim', function()
-        require('gitsigns').setup { update_debounce = 200 }
-    end)
-
-    pack.on_event('gitsigns.nvim', 'LazyFile')
-    pack.on_cmd('gitsigns.nvim', 'Gitsigns')
-    pack.on_module('gitsigns.nvim', 'gitsigns')
+    require('gitsigns').setup { update_debounce = 200 }
 end
 
 -- diffview.nvim
@@ -370,13 +339,12 @@ do
     -- commands around, but I didn't set up any keymaps for it. This way,
     -- it's there when I need it, but it doesn't take up space in my
     -- regular key bindings.
-    pack.add { 'https://github.com/sindrets/diffview.nvim' }
-    pack.on_cmd('diffview.nvim', { 'DiffviewOpen', 'DiffviewFileHistory' })
+    vim.pack.add({ 'https://github.com/sindrets/diffview.nvim' }, { confirm = false })
 end
 
 -- grug-far.nvim
 do
-    pack.add { 'https://github.com/MagicDuck/grug-far.nvim' }
+    vim.pack.add({ 'https://github.com/MagicDuck/grug-far.nvim' }, { confirm = false })
 
     local function grugfar(mode, wincmd, current_word, current_file)
         return function()
@@ -423,17 +391,11 @@ do
         })
     end
 
-    pack.config('grug-far.nvim', function()
-        require('grug-far').setup { startInInsertMode = false }
-    end)
-
-    pack.on_module('grug-far.nvim', 'grug-far')
+    require('grug-far').setup { startInInsertMode = false }
 end
 
 -- vim-gutentags
 do
-    pack.add { 'https://github.com/ludovicchabant/vim-gutentags' }
-
     vim.g.gutentags_add_ctrlp_root_markers = 0
     vim.g.gutentags_ctags_exclude = { '.*', '**/.*' }
     vim.g.gutentags_generate_on_new = 0
@@ -447,5 +409,5 @@ do
         },
     }
 
-    pack.on_event('vim-gutentags', 'VeryLazy')
+    vim.pack.add({ 'https://github.com/ludovicchabant/vim-gutentags' }, { confirm = false })
 end

@@ -1,11 +1,8 @@
-local pack = require 'pack'
 local autocmd = vim.api.nvim_create_autocmd
 local my_augroup = require('conf.builtin_extend').my_augroup
 
 -- vimtex
 do
-    pack.add { 'https://github.com/lervag/vimtex' }
-
     vim.g.vimtex_mappings_enabled = 0
     vim.g.vimtex_imaps_enabled = 0
     vim.g.tex_flavor = 'latex'
@@ -22,6 +19,8 @@ do
         vim.g.vimtex_view_skim_sync = 1
         vim.g.vimtex_view_skim_activate = 1
     end
+
+    vim.pack.add({ 'https://github.com/lervag/vimtex' }, { confirm = false })
 
     autocmd('FileType', {
         pattern = 'tex',
@@ -100,22 +99,16 @@ do
             bufmap('n', 'K', '<plug>(vimtex-doc-package)')
         end,
     })
-
-    pack.on_ft('vimtex', 'tex')
 end
 
 -- otter.nvim
 do
-    pack.add { 'https://github.com/jmbuhr/otter.nvim' }
+    vim.pack.add({ 'https://github.com/jmbuhr/otter.nvim' }, { confirm = false })
 
-    pack.config('otter.nvim', function()
-        autocmd('FileType', {
-            pattern = 'quarto',
-            callback = function()
-                require('otter').activate({ 'r', 'python' }, true)
-            end,
-        })
-    end)
-
-    pack.on_ft('otter.nvim', 'quarto')
+    autocmd('FileType', {
+        pattern = 'quarto',
+        callback = function()
+            require('otter').activate({ 'r', 'python' }, true)
+        end,
+    })
 end

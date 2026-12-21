@@ -1,4 +1,3 @@
-local pack = require 'pack'
 local autocmd = vim.api.nvim_create_autocmd
 local my_augroup = require('conf.builtin_extend').my_augroup
 local keymap = vim.api.nvim_set_keymap
@@ -72,192 +71,156 @@ table.insert(TS_Parsers_Enabled_for_Text_Objs, 'sh')
 
 -- nvim-treesitter and nvim-treesitter-textobjects
 do
-    pack.add {
+    vim.pack.add({
         { src = 'https://github.com/nvim-treesitter/nvim-treesitter', version = 'main' },
         { src = 'https://github.com/nvim-treesitter/nvim-treesitter-textobjects', version = 'main' },
+    }, { confirm = false })
+
+    require('nvim-treesitter-textobjects').setup {
+        select = {
+            -- Automatically jump forward to textobj, similar to targets.vim
+            lookahead = true,
+            include_surrounding_whitespace = false,
+        },
+        move = {
+            -- whether to set jumps in the jumplist
+            set_jumps = true,
+        },
     }
 
-    pack.on_build('nvim-treesitter', function()
-        vim.cmd.packadd 'nvim-treesitter'
-        require('nvim-treesitter').install(TS_Parsers):wait(300000)
-        require('nvim-treesitter').update():wait(300000)
-        -- wait max. 5 minutes
-    end)
+    local selectors = {
+        ['af'] = '@function.outer',
+        ['if'] = '@function.inner',
+        ['ak'] = '@class.outer',
+        ['ik'] = '@class.inner',
+        ['al'] = '@loop.outer',
+        ['il'] = '@loop.inner',
+        ['ac'] = '@conditional.outer',
+        ['ic'] = '@conditional.inner',
+        ['ie'] = '@call.inner',
+        ['ae'] = '@call.outer',
+        ['aA'] = '@parameter.outer', -- mini.ai's regex based argument (`a`) one works better
+        ['iA'] = '@parameter.inner',
+    }
 
-    pack.config('nvim-treesitter-textobjects', function()
-        require('nvim-treesitter-textobjects').setup {
-            select = {
-                -- Automatically jump forward to textobj, similar to targets.vim
-                lookahead = true,
-                include_surrounding_whitespace = false,
-            },
-            move = {
-                -- whether to set jumps in the jumplist
-                set_jumps = true,
-            },
-        }
+    local movers = {
+        ['f'] = '@function.outer',
+        ['k'] = '@class.outer',
+        ['l'] = '@loop.outer',
+        -- 'c' is left out on purpose: it also produces ]C and [C,
+        -- which Nvim 0.13 uses to jump between multicursors.
+    }
 
-        local selectors = {
-            ['af'] = '@function.outer',
-            ['if'] = '@function.inner',
-            ['ak'] = '@class.outer',
-            ['ik'] = '@class.inner',
-            ['al'] = '@loop.outer',
-            ['il'] = '@loop.inner',
-            ['ac'] = '@conditional.outer',
-            ['ic'] = '@conditional.inner',
-            ['ie'] = '@call.inner',
-            ['ae'] = '@call.outer',
-            ['aA'] = '@parameter.outer', -- mini.ai's regex based argument (`a`) one works better
-            ['iA'] = '@parameter.inner',
-        }
-
-        local movers = {
-            ['f'] = '@function.outer',
-            ['k'] = '@class.outer',
-            ['l'] = '@loop.outer',
-            -- 'c' is left out on purpose: it also produces ]C and [C,
-            -- which Nvim 0.13 uses to jump between multicursors.
-        }
-
-        autocmd('FileType', {
-            pattern = TS_Parsers_Enabled_for_Text_Objs,
-            group = my_augroup,
-            desc = 'Enable treesitter textobjects',
-            callback = function()
-                for k, obj in pairs(selectors) do
-                    vim.keymap.set({ 'x', 'o' }, k, function()
-                        require('nvim-treesitter-textobjects.select').select_textobject(obj, 'textobjects')
-                    end, {
-                        desc = obj,
-                        buffer = true,
-                    })
-                end
-
-                for k, obj in pairs(movers) do
-                    vim.keymap.set({ 'n', 'x', 'o' }, ']' .. k, function()
-                        require('nvim-treesitter-textobjects.move').goto_next_start(obj, 'textobjects')
-                    end, {
-                        desc = obj .. ' next start',
-                        buffer = true,
-                    })
-
-                    vim.keymap.set({ 'n', 'x', 'o' }, '[' .. k, function()
-                        require('nvim-treesitter-textobjects.move').goto_previous_start(obj, 'textobjects')
-                    end, {
-                        desc = obj .. ' prev start',
-                        buffer = true,
-                    })
-
-                    vim.keymap.set({ 'n', 'x', 'o' }, ']' .. k:upper(), function()
-                        require('nvim-treesitter-textobjects.move').goto_next_end(obj, 'textobjects')
-                    end, {
-                        desc = obj .. ' next End',
-                        buffer = true,
-                    })
-
-                    vim.keymap.set({ 'n', 'x', 'o' }, '[' .. k:upper(), function()
-                        require('nvim-treesitter-textobjects.move').goto_previous_end(obj, 'textobjects')
-                    end, {
-                        desc = obj .. ' prev End',
-                        buffer = true,
-                    })
-                end
-            end,
-        })
-    end)
-
-    pack.config('nvim-treesitter', function()
-        pack.load 'nvim-treesitter-textobjects'
-
-        if vim.fn.executable 'tree-sitter' == 0 then
-            if not require('mason-registry').is_installed 'tree-sitter-cli' then
-                vim.cmd [[MasonInstall tree-sitter-cli]]
+    autocmd('FileType', {
+        pattern = TS_Parsers_Enabled_for_Text_Objs,
+        group = my_augroup,
+        desc = 'Enable treesitter textobjects',
+        callback = function()
+            for k, obj in pairs(selectors) do
+                vim.keymap.set({ 'x', 'o' }, k, function()
+                    require('nvim-treesitter-textobjects.select').select_textobject(obj, 'textobjects')
+                end, {
+                    desc = obj,
+                    buffer = true,
+                })
             end
+
+            for k, obj in pairs(movers) do
+                vim.keymap.set({ 'n', 'x', 'o' }, ']' .. k, function()
+                    require('nvim-treesitter-textobjects.move').goto_next_start(obj, 'textobjects')
+                end, {
+                    desc = obj .. ' next start',
+                    buffer = true,
+                })
+
+                vim.keymap.set({ 'n', 'x', 'o' }, '[' .. k, function()
+                    require('nvim-treesitter-textobjects.move').goto_previous_start(obj, 'textobjects')
+                end, {
+                    desc = obj .. ' prev start',
+                    buffer = true,
+                })
+
+                vim.keymap.set({ 'n', 'x', 'o' }, ']' .. k:upper(), function()
+                    require('nvim-treesitter-textobjects.move').goto_next_end(obj, 'textobjects')
+                end, {
+                    desc = obj .. ' next End',
+                    buffer = true,
+                })
+
+                vim.keymap.set({ 'n', 'x', 'o' }, '[' .. k:upper(), function()
+                    require('nvim-treesitter-textobjects.move').goto_previous_end(obj, 'textobjects')
+                end, {
+                    desc = obj .. ' prev End',
+                    buffer = true,
+                })
+            end
+        end,
+    })
+
+    if vim.fn.executable 'tree-sitter' == 0 then
+        if not require('mason-registry').is_installed 'tree-sitter-cli' then
+            vim.cmd [[MasonInstall tree-sitter-cli]]
         end
-
-        require('nvim-treesitter').setup {}
-
-        vim.treesitter.language.register('markdown', { 'quarto', 'rmd' })
-
-        autocmd('FileType', {
-            pattern = TS_Parsers_Enabled_for_Highlight,
-            group = my_augroup,
-            desc = 'Enable treesitter highlight',
-            callback = function()
-                vim.treesitter.start()
-            end,
-        })
-
-        autocmd('FileType', {
-            pattern = { 'quarto', 'rmd' },
-            group = my_augroup,
-            desc = 'Enable regex highlight with treesitter',
-            command = 'setlocal syntax=on',
-        })
-
-        autocmd('FileType', {
-            pattern = TS_Parsers_Enabled_for_Fold,
-            group = my_augroup,
-            desc = 'Use treesitter fold',
-            command = 'setlocal foldmethod=expr foldexpr=v:lua.vim.treesitter.foldexpr()',
-        })
-
-        autocmd('FileType', {
-            pattern = TS_Parsers_Enabled_for_Indent,
-            group = my_augroup,
-            desc = 'Enable treesitter indent',
-            command = "setlocal indentexpr=v:lua.require'nvim-treesitter'.indentexpr()",
-        })
-    end)
-
-    if vim.fn.argc(-1) > 0 then
-        -- load treesitter early when opening a file from the cmdline
-        pack.load 'nvim-treesitter'
-    else
-        pack.on_event('nvim-treesitter', 'LazyFile')
-        pack.on_cmd('nvim-treesitter', { 'TSUpdate', 'TSInstall' })
     end
+
+    require('nvim-treesitter').setup {}
+
+    vim.treesitter.language.register('markdown', { 'quarto', 'rmd' })
+
+    autocmd('FileType', {
+        pattern = TS_Parsers_Enabled_for_Highlight,
+        group = my_augroup,
+        desc = 'Enable treesitter highlight',
+        callback = function()
+            vim.treesitter.start()
+        end,
+    })
+
+    autocmd('FileType', {
+        pattern = { 'quarto', 'rmd' },
+        group = my_augroup,
+        desc = 'Enable regex highlight with treesitter',
+        command = 'setlocal syntax=on',
+    })
+
+    autocmd('FileType', {
+        pattern = TS_Parsers_Enabled_for_Fold,
+        group = my_augroup,
+        desc = 'Use treesitter fold',
+        command = 'setlocal foldmethod=expr foldexpr=v:lua.vim.treesitter.foldexpr()',
+    })
+
+    autocmd('FileType', {
+        pattern = TS_Parsers_Enabled_for_Indent,
+        group = my_augroup,
+        desc = 'Enable treesitter indent',
+        command = "setlocal indentexpr=v:lua.require'nvim-treesitter'.indentexpr()",
+    })
 end
 
 -- rainbow-delimiters.nvim
 do
-    pack.add { 'https://github.com/HiPhish/rainbow-delimiters.nvim' }
+    vim.g.rainbow_delimiters = {
+        query = {
+            latex = 'rainbow-blocks',
+        },
+    }
 
-    pack.config('rainbow-delimiters.nvim', function()
-        vim.g.rainbow_delimiters = {
-            query = {
-                latex = 'rainbow-blocks',
-            },
-        }
-
-        require 'rainbow-delimiters'
-    end)
-
-    pack.on_event('rainbow-delimiters.nvim', 'LazyFile')
+    vim.pack.add({ 'https://github.com/HiPhish/rainbow-delimiters.nvim' }, { confirm = false })
+    require 'rainbow-delimiters'
 end
 
 -- nvim-treesitter-context
 do
-    pack.add { 'https://github.com/nvim-treesitter/nvim-treesitter-context' }
-
-    pack.config('nvim-treesitter-context', function()
-        require('treesitter-context').setup {
-            enable = true,
-        }
-    end)
-
-    if vim.fn.argc(-1) > 0 then
-        -- load treesitter early when opening a file from the cmdline
-        pack.load 'nvim-treesitter-context'
-    else
-        pack.on_event('nvim-treesitter-context', 'LazyFile')
-    end
+    vim.pack.add({ 'https://github.com/nvim-treesitter/nvim-treesitter-context' }, { confirm = false })
+    require('treesitter-context').setup {
+        enable = true,
+    }
 end
 
 -- nvim-treehopper
 do
-    pack.add { 'https://github.com/mfussenegger/nvim-treehopper' }
+    vim.pack.add({ 'https://github.com/mfussenegger/nvim-treehopper' }, { confirm = false })
 
     keymap('n', 'g<CR>', '<cmd>lua require("tsht").nodes()<CR>o<ESC>', {
         callback = function()
@@ -284,6 +247,4 @@ do
         end,
         desc = 'treesitter nodes',
     })
-
-    pack.on_module('nvim-treehopper', 'tsht')
 end

@@ -160,29 +160,18 @@ local scheme_options = {
     },
 }
 
-local pack = require 'pack'
-
-local scheme_to_plugin = {
-    nightfox = 'nightfox.nvim',
-    dawnfox = 'nightfox.nvim',
-    ['rose-pine'] = 'rose-pine',
-    tokyonight = 'tokyonight.nvim',
-    everforest = 'everforest',
-    kanagawa = 'kanagawa.nvim',
-    catppuccin = 'catppuccin',
-    eink = 'eink.nvim',
-}
-
 local function pick_colorscheme(bg, id)
-    local entry = bg == 1 and scheme_options.night[id] or scheme_options.day[id]
-    local plugin = scheme_to_plugin[entry[1]]
-    if plugin then
-        pack.load(plugin)
+    if bg == 1 then -- background = dark
+        if scheme_options.night[id][2] then
+            scheme_options.night[id][2]()
+        end
+        colorscheme_cmd('dark', scheme_options.night[id][1])
+    else -- background = light
+        if scheme_options.day[id][2] then
+            scheme_options.day[id][2]()
+        end
+        colorscheme_cmd('light', scheme_options.day[id][1])
     end
-    if entry[2] then
-        entry[2]()
-    end
-    colorscheme_cmd(bg == 1 and 'dark' or 'light', entry[1])
 end
 
 local day_to_night = 19

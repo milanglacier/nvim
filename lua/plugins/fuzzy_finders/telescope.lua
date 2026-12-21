@@ -1,4 +1,3 @@
-local pack = require 'pack'
 local keymap = vim.api.nvim_set_keymap
 
 local opts = { noremap = true }
@@ -11,19 +10,12 @@ end
 
 -- telescope.nvim and extensions
 do
-    pack.add {
+    vim.pack.add({
         'https://github.com/nvim-telescope/telescope.nvim',
         'https://github.com/nvim-telescope/telescope-fzf-native.nvim',
         'https://github.com/nvim-telescope/telescope-ui-select.nvim',
         'https://github.com/nvim-telescope/telescope-dap.nvim',
-    }
-
-    pack.on_build('telescope-fzf-native.nvim', function(data)
-        local res = vim.system({ 'make' }, { cwd = data.path }):wait()
-        if res.code ~= 0 then
-            vim.notify('Failed to build telescope-fzf-native.nvim:\n' .. (res.stderr or ''), vim.log.levels.ERROR)
-        end
-    end)
+    }, { confirm = false })
 
     keymap('n', '<leader>ff', '<cmd>Telescope find_files<cr>', opts)
     keymap('n', '<leader>fF', '<cmd>Telescope find_files no_ignore=true<cr>', opts)
@@ -51,85 +43,74 @@ do
     keymap('n', '<leader>gmb', '<cmd>Telescope git_bcommits<cr>', opts_desc 'Git Buffer Log')
     keymap('v', '<leader>gmb', ':<C-U>Telescope git_bcommits_range<cr>', opts_desc 'Git Hunk Log')
 
-    pack.config('telescope.nvim', function()
-        pack.load {
-            'telescope-fzf-native.nvim',
-            'telescope-ui-select.nvim',
-            'telescope-dap.nvim',
-        }
+    local telescope = require 'telescope'
 
-        local telescope = require 'telescope'
-
-        telescope.setup {
-            pickers = {
-                keymaps = {
-                    modes = { 'n', 'i', 'c', 'x', 'v', 'o', '', '!' },
+    telescope.setup {
+        pickers = {
+            keymaps = {
+                modes = { 'n', 'i', 'c', 'x', 'v', 'o', '', '!' },
+            },
+            find_files = {
+                hidden = true,
+                find_command = function(_)
+                    if 1 == vim.fn.executable 'rg' then
+                        return { 'rg', '--files', '--color', 'never', '--iglob', '!.git' }
+                    else
+                        return { 'find', '.', '-type', 'f', '-not', '-path', '*/.git/*' }
+                    end
+                end,
+            },
+        },
+        defaults = {
+            mappings = {
+                i = {
+                    -- <C-t> open file in new tab
+                    -- <C-v> open file in new vsplit
+                    -- <tab> toggle selection and go to next item, used for making multi-selection
+                    -- <s-tab> toggle selection and go to prev item, used for making multi-selection
+                    -- <c-q> send all items to quickfix list
+                    -- <a-q> send selected items to quickfix list
+                    ['<C-s>'] = 'select_horizontal',
+                    ['<C-b>'] = 'preview_scrolling_up',
+                    ['<C-f>'] = 'preview_scrolling_down',
+                    ['<C-/>'] = 'which_key',
+                    ['<C-u>'] = false,
+                    ['<C-k>'] = false,
                 },
-                find_files = {
-                    hidden = true,
-                    find_command = function(_)
-                        if 1 == vim.fn.executable 'rg' then
-                            return { 'rg', '--files', '--color', 'never', '--iglob', '!.git' }
-                        else
-                            return { 'find', '.', '-type', 'f', '-not', '-path', '*/.git/*' }
-                        end
-                    end,
+                n = {
+                    ['t'] = 'select_tab',
+                    ['s'] = 'select_horizontal',
+                    ['v'] = 'select_vertical',
+                    ['<C-b>'] = 'preview_scrolling_up',
+                    ['<C-f>'] = 'preview_scrolling_down',
                 },
             },
-            defaults = {
-                mappings = {
-                    i = {
-                        -- <C-t> open file in new tab
-                        -- <C-v> open file in new vsplit
-                        -- <tab> toggle selection and go to next item, used for making multi-selection
-                        -- <s-tab> toggle selection and go to prev item, used for making multi-selection
-                        -- <c-q> send all items to quickfix list
-                        -- <a-q> send selected items to quickfix list
-                        ['<C-s>'] = 'select_horizontal',
-                        ['<C-b>'] = 'preview_scrolling_up',
-                        ['<C-f>'] = 'preview_scrolling_down',
-                        ['<C-/>'] = 'which_key',
-                        ['<C-u>'] = false,
-                        ['<C-k>'] = false,
-                    },
-                    n = {
-                        ['t'] = 'select_tab',
-                        ['s'] = 'select_horizontal',
-                        ['v'] = 'select_vertical',
-                        ['<C-b>'] = 'preview_scrolling_up',
-                        ['<C-f>'] = 'preview_scrolling_down',
-                    },
-                },
-                layout_strategy = 'vertical',
-                layout_config = {
-                    vertical = {
-                        preview_cutoff = 30,
-                    },
-                },
-                cache_picker = { num_pickers = 2, limit_entries = 100 },
-                preview = {
-                    filesize_limit = 2,
-                },
-                -- wrap_results = true,
-            },
-            extensions = {
-                ['ui-select'] = {
-                    require('telescope.themes').get_dropdown {},
+            layout_strategy = 'vertical',
+            layout_config = {
+                vertical = {
+                    preview_cutoff = 30,
                 },
             },
-        }
+            cache_picker = { num_pickers = 2, limit_entries = 100 },
+            preview = {
+                filesize_limit = 2,
+            },
+            -- wrap_results = true,
+        },
+        extensions = {
+            ['ui-select'] = {
+                require('telescope.themes').get_dropdown {},
+            },
+        },
+    }
 
-        if not pcall(require('telescope').load_extension, 'fzf') then
-            vim.notify(
-                'Failed to load telescope fzf extension, please install make and a C compiler.',
-                vim.log.levels.ERROR
-            )
-        end
+    if not pcall(require('telescope').load_extension, 'fzf') then
+        vim.notify(
+            'Failed to load telescope fzf extension, please install make and a C compiler.',
+            vim.log.levels.ERROR
+        )
+    end
 
-        require('telescope').load_extension 'projects'
-        require('telescope').load_extension 'ui-select'
-    end)
-
-    pack.on_cmd('telescope.nvim', 'Telescope')
-    pack.on_module('telescope.nvim', 'telescope')
+    require('telescope').load_extension 'projects'
+    require('telescope').load_extension 'ui-select'
 end

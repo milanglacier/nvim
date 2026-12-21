@@ -1,5 +1,3 @@
-local pack = require 'pack'
-
 -- snacks.nvim
 do
     -- FIXME:
@@ -9,11 +7,7 @@ do
     -- GitHub Action is configured to perform a daily fast-forward merge
     -- with the upstream repository. This ensures that our fork remains
     -- consistently up to date.
-    pack.add { { src = 'https://github.com/milanglacier/snacks.nvim', version = 'dev' } }
+    vim.pack.add({ { src = 'https://github.com/milanglacier/snacks.nvim', version = 'dev' } }, { confirm = false })
 
-    pack.config('snacks.nvim', function()
-        require('snacks').setup(Milanglacier.snacks.opts)
-    end)
-
-    pack.on_module('snacks.nvim', 'snacks')
+    require('snacks').setup(Milanglacier.snacks.opts)
 end
