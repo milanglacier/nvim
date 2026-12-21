@@ -1,5 +1,5 @@
--- nvim-cmp and completion sources
-local function load_nvim_cmp()
+-- plugin: nvim-cmp and completion sources
+do
     vim.pack.add({
         'https://github.com/hrsh7th/nvim-cmp',
         'https://github.com/hrsh7th/cmp-buffer',
@@ -208,4 +208,3 @@ local function load_nvim_cmp()
         sources = cmp.config.sources(unpack(cmp_sources.r_rmd)),
     })
 end
-load_nvim_cmp()

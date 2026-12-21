@@ -3,15 +3,14 @@ local autocmd = vim.api.nvim_create_autocmd
 local my_augroup = require('conf.builtin_extend').my_augroup
 local bufmap = vim.api.nvim_buf_set_keymap
 
--- mason.nvim: an installer for a bunch of CLI tools (e.g. LSP, linters)
-local function load_mason()
+-- plugin: mason.nvim: an installer for a bunch of CLI tools (e.g. LSP, linters)
+do
     vim.pack.add({ 'https://github.com/mason-org/mason.nvim' }, { confirm = false })
     require('mason').setup()
 end
-load_mason()
 
--- jupytext.nvim
-local function load_jupytext()
+-- plugin: jupytext.nvim
+do
     -- FIXME:
     -- 1. We are using our own fork instead of the original upstream
     -- (goerz/jupytext.nvim) because our PRs are still awaiting upstream
@@ -38,10 +37,9 @@ local function load_jupytext()
         autosync = false,
     }
 end
-load_jupytext()
 
--- yarepl.nvim
-local function load_yarepl()
+-- plugin: yarepl.nvim
+do
     vim.pack.add({ 'https://github.com/milanglacier/yarepl.nvim' }, { confirm = false })
 
     ----- Set Aichat Keymap ------
@@ -288,10 +286,9 @@ local function load_yarepl()
         },
     }
 end
-load_yarepl()
 
--- gitsigns.nvim
-local function load_gitsigns()
+-- plugin: gitsigns.nvim
+do
     vim.pack.add({ 'https://github.com/lewis6991/gitsigns.nvim' }, { confirm = false })
 
     keymap('n', '<Leader>gp', '<cmd>Gitsigns preview_hunk<CR>', { desc = 'preview hunk' })
@@ -333,10 +330,9 @@ local function load_gitsigns()
 
     require('gitsigns').setup { update_debounce = 200 }
 end
-load_gitsigns()
 
--- diffview.nvim
-local function load_diffview()
+-- plugin: diffview.nvim
+do
     -- I don't use this plugin very often. I've thought about removing it,
     -- but it's still pretty useful, especially for showing side-by-side
     -- diffs in two panels. So, I decided to keep the plugin and its
@@ -345,10 +341,9 @@ local function load_diffview()
     -- regular key bindings.
     vim.pack.add({ 'https://github.com/sindrets/diffview.nvim' }, { confirm = false })
 end
-load_diffview()
 
--- grug-far.nvim
-local function load_grug_far()
+-- plugin: grug-far.nvim
+do
     vim.pack.add({ 'https://github.com/MagicDuck/grug-far.nvim' }, { confirm = false })
 
     local function grugfar(mode, wincmd, current_word, current_file)
@@ -398,10 +393,9 @@ local function load_grug_far()
 
     require('grug-far').setup { startInInsertMode = false }
 end
-load_grug_far()
 
--- vim-gutentags
-local function load_vim_gutentags()
+-- plugin: vim-gutentags
+do
     vim.g.gutentags_add_ctrlp_root_markers = 0
     vim.g.gutentags_ctags_exclude = { '.*', '**/.*' }
     vim.g.gutentags_generate_on_new = 0
@@ -417,4 +411,3 @@ local function load_vim_gutentags()
 
     vim.pack.add({ 'https://github.com/ludovicchabant/vim-gutentags' }, { confirm = false })
 end
-load_vim_gutentags()

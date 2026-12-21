@@ -1,7 +1,7 @@
 local keymap = vim.api.nvim_set_keymap
 
--- Shared Lua libraries
-local function load_shared_libs()
+-- plugin: Shared Lua libraries
+do
     vim.pack.add({
         'https://github.com/nvim-lua/plenary.nvim',
         'https://github.com/MunifTanjim/nui.nvim',
@@ -10,10 +10,9 @@ local function load_shared_libs()
 
     require('nvim-web-devicons').setup {}
 end
-load_shared_libs()
 
--- project.nvim
-local function load_project()
+-- plugin: project.nvim
+do
     vim.pack.add({ 'https://github.com/ahmedkhalf/project.nvim' }, { confirm = false })
 
     keymap('n', '<Leader>fp', '<cmd>FF projects<CR>', { noremap = true })
@@ -27,10 +26,9 @@ local function load_project()
         show_hidden = true,
     }
 end
-load_project()
 
--- neo-tree.nvim
-local function load_neo_tree()
+-- plugin: neo-tree.nvim
+do
     vim.pack.add({ 'https://github.com/nvim-neo-tree/neo-tree.nvim' }, { confirm = false })
 
     keymap('n', '<leader>ef', '<cmd>Neotree toggle filesystem reveal<cr>', { desc = 'Explorer File' })
@@ -62,14 +60,12 @@ local function load_neo_tree()
         },
     }
 end
-load_neo_tree()
 
--- winshift.nvim
-local function load_winshift()
+-- plugin: winshift.nvim
+do
     vim.pack.add({ 'https://github.com/sindrets/winshift.nvim' }, { confirm = false })
 
     keymap('n', '<Leader>wm', '<cmd>WinShift<CR>', { noremap = true, silent = true })
 
     require('winshift').setup {}
 end
-load_winshift()

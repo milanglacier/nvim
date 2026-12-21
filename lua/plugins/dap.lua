@@ -3,8 +3,8 @@ local bufmap = vim.api.nvim_buf_set_keymap
 local autocmd = vim.api.nvim_create_autocmd
 local myaugroup = require('conf.builtin_extend').my_augroup
 
--- nvim-dap
-local function load_nvim_dap()
+-- plugin: nvim-dap
+do
     vim.pack.add({
         'https://github.com/mfussenegger/nvim-dap',
         'https://github.com/mfussenegger/nvim-dap-python',
@@ -117,4 +117,3 @@ local function load_nvim_dap()
         end,
     })
 end
-load_nvim_dap()

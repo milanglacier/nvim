@@ -9,8 +9,8 @@ local function opts(desc, callback)
     return { silent = true, desc = desc, noremap = true, callback = callback }
 end
 
--- snacks.notifier
-local function load_snacks_notifier()
+-- plugin: snacks.notifier
+do
     keymap('n', '<leader>fn', '<cmd>lua require("snacks.notifier").show_history()<cr>', opts 'Notification History')
     Milanglacier.snacks.opts.notifier = {
         enabled = true,
@@ -27,10 +27,9 @@ local function load_snacks_notifier()
         snacks.notifier.notify(...)
     end
 end
-load_snacks_notifier()
 
--- snacks.image: image buffer and picker previews
-local function load_snacks_image()
+-- plugin: snacks.image: image buffer and picker previews
+do
     local formats = { 'png', 'jpg', 'jpeg', 'gif', 'bmp', 'webp', 'tiff', 'heic', 'avif' }
 
     Milanglacier.snacks.opts.image = {
@@ -39,10 +38,9 @@ local function load_snacks_image()
         doc = { enabled = false },
     }
 end
-load_snacks_image()
 
--- lualine.nvim
-local function load_lualine()
+-- plugin: lualine.nvim
+do
     vim.pack.add({ 'https://github.com/nvim-lualine/lualine.nvim' }, { confirm = false })
 
     local lualine = require 'lualine'
@@ -140,10 +138,9 @@ local function load_lualine()
         extensions = { 'aerial', 'neo-tree', 'quickfix', 'toggleterm', 'fzf' },
     }
 end
-load_lualine()
 
--- trouble.nvim
-local function load_trouble()
+-- plugin: trouble.nvim
+do
     vim.pack.add({ 'https://github.com/folke/trouble.nvim' }, { confirm = false })
 
     local ui = require 'conf.ui'
@@ -166,10 +163,9 @@ local function load_trouble()
         },
     }
 end
-load_trouble()
 
--- which-key.nvim
-local function load_which_key()
+-- plugin: which-key.nvim
+do
     vim.pack.add({ 'https://github.com/folke/which-key.nvim' }, { confirm = false })
 
     local which_key = require 'which-key'
@@ -245,10 +241,9 @@ local function load_which_key()
         end,
     })
 end
-load_which_key()
 
--- indent-blankline.nvim
-local function load_indent_blankline()
+-- plugin: indent-blankline.nvim
+do
     vim.pack.add({ 'https://github.com/lukas-reineke/indent-blankline.nvim' }, { confirm = false })
 
     require('ibl').setup {
@@ -275,4 +270,3 @@ local function load_indent_blankline()
         },
     }
 end
-load_indent_blankline()

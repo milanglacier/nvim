@@ -69,8 +69,8 @@ local disable_textobj = { 'sql', 'tex', 'latex', 'markdown_inline', 'regex', 'ba
 TS_Parsers_Enabled_for_Text_Objs = setdiff(TS_Parsers, disable_textobj)
 table.insert(TS_Parsers_Enabled_for_Text_Objs, 'sh')
 
--- nvim-treesitter and nvim-treesitter-textobjects
-local function load_nvim_treesitter()
+-- plugin: nvim-treesitter and nvim-treesitter-textobjects
+do
     require('plugin_manager').build_hooks['nvim-treesitter'] = function()
         vim.cmd.packadd 'nvim-treesitter'
         require('nvim-treesitter').install(TS_Parsers):wait(300000)
@@ -203,10 +203,9 @@ local function load_nvim_treesitter()
         command = "setlocal indentexpr=v:lua.require'nvim-treesitter'.indentexpr()",
     })
 end
-load_nvim_treesitter()
 
--- rainbow-delimiters.nvim
-local function load_rainbow_delimiters()
+-- plugin: rainbow-delimiters.nvim
+do
     vim.g.rainbow_delimiters = {
         query = {
             latex = 'rainbow-blocks',
@@ -216,19 +215,17 @@ local function load_rainbow_delimiters()
     vim.pack.add({ 'https://github.com/HiPhish/rainbow-delimiters.nvim' }, { confirm = false })
     require 'rainbow-delimiters'
 end
-load_rainbow_delimiters()
 
--- nvim-treesitter-context
-local function load_nvim_treesitter_context()
+-- plugin: nvim-treesitter-context
+do
     vim.pack.add({ 'https://github.com/nvim-treesitter/nvim-treesitter-context' }, { confirm = false })
     require('treesitter-context').setup {
         enable = true,
     }
 end
-load_nvim_treesitter_context()
 
--- nvim-treehopper
-local function load_nvim_treehopper()
+-- plugin: nvim-treehopper
+do
     vim.pack.add({ 'https://github.com/mfussenegger/nvim-treehopper' }, { confirm = false })
 
     keymap('n', 'g<CR>', '<cmd>lua require("tsht").nodes()<CR>o<ESC>', {
@@ -257,4 +254,3 @@ local function load_nvim_treehopper()
         desc = 'treesitter nodes',
     })
 end
-load_nvim_treehopper()

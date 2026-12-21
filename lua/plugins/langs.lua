@@ -1,8 +1,8 @@
 local autocmd = vim.api.nvim_create_autocmd
 local my_augroup = require('conf.builtin_extend').my_augroup
 
--- vimtex
-local function load_vimtex()
+-- plugin: vimtex
+do
     vim.g.vimtex_mappings_enabled = 0
     vim.g.vimtex_imaps_enabled = 0
     vim.g.tex_flavor = 'latex'
@@ -100,10 +100,9 @@ local function load_vimtex()
         end,
     })
 end
-load_vimtex()
 
--- otter.nvim
-local function load_otter()
+-- plugin: otter.nvim
+do
     vim.pack.add({ 'https://github.com/jmbuhr/otter.nvim' }, { confirm = false })
 
     autocmd('FileType', {
@@ -113,4 +112,3 @@ local function load_otter()
         end,
     })
 end
-load_otter()

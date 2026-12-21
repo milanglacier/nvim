@@ -2,8 +2,8 @@ local my_augroup = require('conf.builtin_extend').my_augroup
 local autocmd = vim.api.nvim_create_autocmd
 local keymap = vim.api.nvim_set_keymap
 
--- mini.nvim
-local function load_mini()
+-- plugin: mini.nvim
+do
     vim.pack.add({ 'https://github.com/nvim-mini/mini.nvim' }, { confirm = false })
 
     keymap('n', 'ys', '<Plug>(mini-surround-add)', {})
@@ -71,10 +71,9 @@ local function load_mini()
     -- setup mini.git
     require('conf.vcs').mini_git_setup()
 end
-load_mini()
 
--- vim-sneak
-local function load_vim_sneak()
+-- plugin: vim-sneak
+do
     vim.g['sneak#label'] = 1
     vim.g['sneak#use_ic_scs'] = 1
 
@@ -85,31 +84,27 @@ local function load_vim_sneak()
     keymap('', 't', '<Plug>Sneak_t', {})
     keymap('', 'T', '<Plug>Sneak_T', {})
 end
-load_vim_sneak()
 
--- vim-easy-align
-local function load_vim_easy_align()
+-- plugin: vim-easy-align
+do
     vim.pack.add({ 'https://github.com/junegunn/vim-easy-align' }, { confirm = false })
 
     keymap('x', 'ga', '<Plug>(EasyAlign)', {})
     keymap('n', 'ga', '<Plug>(EasyAlign)', {})
 end
-load_vim_easy_align()
 
--- vim-repeat
-local function load_vim_repeat()
+-- plugin: vim-repeat
+do
     vim.pack.add({ 'https://github.com/tpope/vim-repeat' }, { confirm = false })
 end
-load_vim_repeat()
 
--- vim-indent-object
-local function load_vim_indent_object()
+-- plugin: vim-indent-object
+do
     vim.pack.add({ 'https://github.com/michaeljsmith/vim-indent-object' }, { confirm = false })
 end
-load_vim_indent_object()
 
--- dsf.vim
-local function load_dsf()
+-- plugin: dsf.vim
+do
     vim.g.dsf_no_mappings = 1
 
     vim.pack.add({ 'https://github.com/AndrewRadev/dsf.vim' }, { confirm = false })
@@ -132,10 +127,9 @@ local function load_dsf()
     keymap('n', 'dsnf', '<Plug>DsfNextDelete', { silent = true })
     keymap('n', 'csnf', '<Plug>DsfNextChange', { silent = true })
 end
-load_dsf()
 
--- substitute.nvim
-local function load_substitute()
+-- plugin: substitute.nvim
+do
     vim.pack.add({ 'https://github.com/gbprod/substitute.nvim' }, { confirm = false })
 
     keymap('n', 'gs', "<cmd>lua require('substitute').operator()<cr>", { noremap = true })
@@ -145,10 +139,9 @@ local function load_substitute()
 
     require('substitute').setup {}
 end
-load_substitute()
 
--- vim-matchup
-local function load_vim_matchup()
+-- plugin: vim-matchup
+do
     -- disable builtin keymaps
     vim.g.matchup_mappings_enabled = 0
 
@@ -158,16 +151,14 @@ local function load_vim_matchup()
     vim.keymap.set({ 'x', 'o' }, 'a%', '<plug>(matchup-a%)', { noremap = false })
     vim.keymap.set({ 'x', 'o' }, 'i%', '<plug>(matchup-i%)', { noremap = false })
 end
-load_vim_matchup()
 
--- vim-exchange
-local function load_vim_exchange()
+-- plugin: vim-exchange
+do
     vim.pack.add({ 'https://github.com/tommcdo/vim-exchange' }, { confirm = false })
 end
-load_vim_exchange()
 
--- vim-textobj-user
-local function load_vim_textobj_user()
+-- plugin: vim-textobj-user
+do
     vim.g.textobj_between_no_default_key_mappings = 1
     vim.g.textobj_chainmember_no_default_key_mappings = 1
 
@@ -187,10 +178,9 @@ local function load_vim_textobj_user()
     keymap('x', 'a.', '<Plug>(textobj-chainmember-a)', {})
     keymap('x', 'i.', '<Plug>(textobj-chainmember-i)', {})
 end
-load_vim_textobj_user()
 
--- dial.nvim
-local function load_dial()
+-- plugin: dial.nvim
+do
     vim.pack.add({ 'https://github.com/monaqa/dial.nvim' }, { confirm = false })
 
     vim.keymap.set('n', '<C-a>', function()
@@ -236,10 +226,9 @@ local function load_dial()
         default = universal,
     }
 end
-load_dial()
 
--- nvim-colorizer.lua
-local function load_nvim_colorizer()
+-- plugin: nvim-colorizer.lua
+do
     vim.pack.add({ 'https://github.com/catgoose/nvim-colorizer.lua' }, { confirm = false })
 
     require('colorizer').setup {
@@ -247,13 +236,11 @@ local function load_nvim_colorizer()
         enable_named_colors = false,
     }
 end
-load_nvim_colorizer()
 
--- todo-comments.nvim
-local function load_todo_comments()
+-- plugin: todo-comments.nvim
+do
     vim.pack.add({ 'https://github.com/folke/todo-comments.nvim' }, { confirm = false })
 
     -- don't show icons at status column
     require('todo-comments').setup { signs = false }
 end
-load_todo_comments()

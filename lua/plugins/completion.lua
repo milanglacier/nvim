@@ -68,8 +68,8 @@ M.source_icons = {
     fallback = '󰜚',
 }
 
--- minuet-ai.nvim
-local function load_minuet_ai()
+-- plugin: minuet-ai.nvim
+do
     vim.pack.add({ 'https://github.com/milanglacier/minuet-ai.nvim' }, { confirm = false })
 
     keymap('i', [[<A-z>z]], '<cmd>Minuet duet predict<CR>', {})
@@ -204,16 +204,14 @@ local function load_minuet_ai()
         desc = 'Minuet previous completion',
     })
 end
-load_minuet_ai()
 
--- cmp-nvim-tags
-local function load_cmp_nvim_tags()
+-- plugin: cmp-nvim-tags
+do
     vim.pack.add({ 'https://github.com/quangnguyen30192/cmp-nvim-tags' }, { confirm = false })
 end
-load_cmp_nvim_tags()
 
--- LuaSnip and friendly-snippets
-local function load_luasnip()
+-- plugin: LuaSnip and friendly-snippets
+do
     vim.pack.add({
         'https://github.com/L3MON4D3/LuaSnip',
         'https://github.com/rafamadriz/friendly-snippets',
@@ -224,7 +222,6 @@ local function load_luasnip()
         paths = { vim.fn.stdpath 'config' .. '/snippets' },
     }
 end
-load_luasnip()
 
 -- Expose icons before loading frontend modules
 package.loaded['plugins.completion'] = M

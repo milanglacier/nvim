@@ -8,8 +8,8 @@ local opts_desc = function(desc)
     }
 end
 
--- telescope.nvim and extensions
-local function load_telescope()
+-- plugin: telescope.nvim and extensions
+do
     require('plugin_manager').build_hooks['telescope-fzf-native.nvim'] = function(data)
         local res = vim.system({ 'make' }, { cwd = data.path }):wait()
         if res.code ~= 0 then
@@ -121,4 +121,3 @@ local function load_telescope()
     require('telescope').load_extension 'projects'
     require('telescope').load_extension 'ui-select'
 end
-load_telescope()

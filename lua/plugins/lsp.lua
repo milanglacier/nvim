@@ -216,8 +216,8 @@ command('DiagnosticInlineToggle', function()
     vim.cmd.DiagnosticVirtualTextToggle()
 end, {})
 
--- nvim-lspconfig
-local function load_nvim_lspconfig()
+-- plugin: nvim-lspconfig
+do
     vim.pack.add({ 'https://github.com/neovim/nvim-lspconfig' }, { confirm = false })
 
     setup_lspconfig()
@@ -228,10 +228,9 @@ local function load_nvim_lspconfig()
         end
     end
 end
-load_nvim_lspconfig()
 
--- aerial.nvim: lsp symbols, symbol outline, etc.
-local function load_aerial()
+-- plugin: aerial.nvim: lsp symbols, symbol outline, etc.
+do
     vim.pack.add({ 'https://github.com/stevearc/aerial.nvim' }, { confirm = false })
 
     require('aerial').setup {
@@ -241,10 +240,9 @@ local function load_aerial()
         show_guides = true,
     }
 end
-load_aerial()
 
--- nvim-navic
-local function load_nvim_navic()
+-- plugin: nvim-navic
+do
     vim.pack.add({ 'https://github.com/SmiteshP/nvim-navic' }, { confirm = false })
 
     require('nvim-navic').setup {
@@ -272,10 +270,9 @@ local function load_nvim_navic()
         desc = 'Attach navic',
     })
 end
-load_nvim_navic()
 
--- lazydev.nvim
-local function load_lazydev()
+-- plugin: lazydev.nvim
+do
     vim.pack.add({ 'https://github.com/folke/lazydev.nvim' }, { confirm = false })
 
     require('lazydev').setup {
@@ -284,4 +281,3 @@ local function load_lazydev()
         },
     }
 end
-load_lazydev()
