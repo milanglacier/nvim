@@ -71,6 +71,12 @@ table.insert(TS_Parsers_Enabled_for_Text_Objs, 'sh')
 
 -- nvim-treesitter and nvim-treesitter-textobjects
 local function load_nvim_treesitter()
+    require('plugin_manager').build_hooks['nvim-treesitter'] = function()
+        vim.cmd.packadd 'nvim-treesitter'
+        require('nvim-treesitter').install(TS_Parsers):wait(300000)
+        require('nvim-treesitter').update():wait(300000)
+    end
+
     vim.pack.add({
         { src = 'https://github.com/nvim-treesitter/nvim-treesitter', version = 'main' },
         { src = 'https://github.com/nvim-treesitter/nvim-treesitter-textobjects', version = 'main' },

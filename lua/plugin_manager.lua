@@ -1,3 +1,30 @@
+local M = {}
+
+---@type table<string, fun(data: vim.event.packchanged.data)>
+local build_hooks = {}
+---@type table<string, vim.event.packchanged.data>
+local early_pack_events = {}
+local is_loading_plugins = true
+
+-- On a fresh install with nvim-pack-lock.json present, the very first
+-- vim.pack.add() call installs every plugin from the lockfile at once and fires
+-- PackChanged before later plugin files have run to register their hooks. We
+-- use a metatable so plugin files can still register hooks with a plain table
+-- assignment (`build_hooks[name] = fn`), while intercepting that assignment to
+-- run any install event that already fired earlier in this startup.
+---@type table<string, fun(data: vim.event.packchanged.data)>
+M.build_hooks = setmetatable({}, {
+    __index = build_hooks,
+    __newindex = function(_, name, fn)
+        build_hooks[name] = fn
+        local early_event = early_pack_events[name]
+        if early_event and fn then
+            early_pack_events[name] = nil
+            fn(early_event)
+        end
+    end,
+})
+
 local augroup = vim.api.nvim_create_augroup('user_pack_hooks', { clear = true })
 
 vim.api.nvim_create_autocmd('PackChanged', {
@@ -9,25 +36,16 @@ vim.api.nvim_create_autocmd('PackChanged', {
         end
 
         local name = data.spec.name
-        if name == 'nvim-treesitter' then
-            vim.cmd.packadd 'nvim-treesitter'
-            if TS_Parsers then
-                require('nvim-treesitter').install(TS_Parsers):wait(300000)
-            end
-            require('nvim-treesitter').update():wait(300000)
-        elseif name == 'blink.cmp' and Milanglacier.blink_use_main then
-            local res = vim.system({ 'cargo', 'build', '--release' }, { cwd = data.path }):wait()
-            if res.code ~= 0 then
-                vim.notify('Failed to build blink.cmp:\n' .. (res.stderr or ''), vim.log.levels.ERROR)
-            end
-        elseif name == 'telescope-fzf-native.nvim' then
-            local res = vim.system({ 'make' }, { cwd = data.path }):wait()
-            if res.code ~= 0 then
-                vim.notify('Failed to build telescope-fzf-native.nvim:\n' .. (res.stderr or ''), vim.log.levels.ERROR)
-            end
+        local hook = build_hooks[name]
+        if hook then
+            hook(data)
+        elseif is_loading_plugins then
+            early_pack_events[name] = data
         end
     end,
 })
+
+package.loaded['plugin_manager'] = M
 
 require 'plugins.colorscheme'
 require 'plugins.utils'
@@ -42,3 +60,10 @@ require 'plugins.fuzzy_finder'
 require 'plugins.snacks'
 require 'plugins.dap'
 require 'plugins.completion'
+
+-- Stop recording and drop leftover events for plugins that have no build hook,
+-- now that every plugin file has had a chance to register its hook.
+is_loading_plugins = false
+early_pack_events = {}
+
+return M

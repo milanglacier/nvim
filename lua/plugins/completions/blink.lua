@@ -4,6 +4,15 @@ local blink_use_main = Milanglacier.blink_use_main
 local function load_blink_cmp()
     local version = not blink_use_main and vim.version.range '*' or nil
 
+    if blink_use_main then
+        require('plugin_manager').build_hooks['blink.cmp'] = function(data)
+            local res = vim.system({ 'cargo', 'build', '--release' }, { cwd = data.path }):wait()
+            if res.code ~= 0 then
+                vim.notify('Failed to build blink.cmp:\n' .. (res.stderr or ''), vim.log.levels.ERROR)
+            end
+        end
+    end
+
     vim.pack.add({
         { src = 'https://github.com/saghen/blink.cmp', version = version },
         { src = 'https://github.com/saghen/blink.compat', version = version },

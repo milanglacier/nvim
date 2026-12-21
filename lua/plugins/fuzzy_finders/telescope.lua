@@ -10,6 +10,13 @@ end
 
 -- telescope.nvim and extensions
 local function load_telescope()
+    require('plugin_manager').build_hooks['telescope-fzf-native.nvim'] = function(data)
+        local res = vim.system({ 'make' }, { cwd = data.path }):wait()
+        if res.code ~= 0 then
+            vim.notify('Failed to build telescope-fzf-native.nvim:\n' .. (res.stderr or ''), vim.log.levels.ERROR)
+        end
+    end
+
     vim.pack.add({
         'https://github.com/nvim-telescope/telescope.nvim',
         'https://github.com/nvim-telescope/telescope-fzf-native.nvim',
