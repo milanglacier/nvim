@@ -241,6 +241,8 @@ SETUP_STARTER = function()
         'nomodeline',
         'foldlevel=999',
         'nowrap',
+        -- Hide the default statusline on starter until lualine loads
+        'statusline=%#Normal#',
     }
     vim.cmd(string.format('silent! noautocmd setlocal %s', table.concat(options, ' ')))
 
