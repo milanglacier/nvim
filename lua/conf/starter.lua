@@ -144,7 +144,7 @@ local new_theme = require('conf.colorscheme').pick_randomly
 H.items = {
     { name = 'New [T]heme    ', action = new_theme },
     { name = 'New [V]erses   ', action = new_verse },
-    { name = 'Neovim [I]nfo  ', action = 'Lazy profile' },
+    { name = 'Plugin [I]nfo  ', action = 'packupdate ++offline' },
     { name = 'Open [P]rojects', action = 'FF projects' },
     { name = '[R]ecent File  ', action = 'FF oldfiles' },
     { name = 'Open [F]ile    ', action = 'FF find_files' },
