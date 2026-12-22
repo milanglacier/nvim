@@ -170,10 +170,8 @@ local augroup = vim.api.nvim_create_augroup
 local autocmd = vim.api.nvim_create_autocmd
 local command = vim.api.nvim_create_user_command
 
-M.my_augroup = augroup('MyAugroup', {})
-
 autocmd('TextYankPost', {
-    group = M.my_augroup,
+    group = augroup('MyHighlightYank', {}),
     callback = function()
         vim.hl.hl_op { higroup = 'IncSearch', timeout = 400 }
     end,
@@ -195,7 +193,7 @@ command('PingCursor', 'lua require("conf.builtin_extend").ping_cursor()', {})
 
 autocmd('BufEnter', {
     pattern = { '*.pdf' },
-    group = M.my_augroup,
+    group = augroup('MyOpenPdfExternally', {}),
     desc = 'open pdf files with system default application',
     callback = function()
         local filename = vim.api.nvim_buf_get_name(0)

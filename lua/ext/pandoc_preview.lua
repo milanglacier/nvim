@@ -7,7 +7,7 @@ M.config = {
 }
 
 local autocmd = vim.api.nvim_create_autocmd
-local my_augroup = require('conf.builtin_extend').my_augroup
+local augroup = vim.api.nvim_create_augroup
 local bufmap = vim.api.nvim_buf_set_keymap
 
 M.enabled_fts = {
@@ -98,7 +98,7 @@ end
 
 autocmd('FileType', {
     pattern = M.enabled_fts,
-    group = my_augroup,
+    group = augroup('MyPandocPreview', {}),
     desc = 'setup pandoc preview command',
     callback = function()
         bufmap(0, 'n', '<LocalLeader>mp', '', {

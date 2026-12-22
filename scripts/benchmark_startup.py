@@ -328,10 +328,17 @@ def run_pty_nvim(cmd, env, timeout=15.0):
                 break
     os.close(master_fd)
 
-    if proc.poll() is None:
+    # Neovim closes the terminal before its process has fully exited (it still
+    # writes shada and stops jobs), so the loop above can end while Neovim is
+    # still shutting down. Wait for the exit instead of checking only once.
+    try:
+        proc.wait(timeout=max(0.0, deadline - time.perf_counter()))
+    except subprocess.TimeoutExpired:
         proc.kill()
         proc.wait()
-        tail = buf[-800:].decode("utf-8", errors="replace")
+        # Show escape sequences as text, so printing them does not redraw or
+        # query the terminal that runs this script.
+        tail = buf[-800:].decode("utf-8", errors="replace").replace("\x1b", "^[")
         raise RuntimeError(f"Timeout ({timeout}s) running {cmd}\nLast PTY output:\n{tail}")
 
 

@@ -1,11 +1,9 @@
-local plugin_specs = {
-    { 'EdenEast/nightfox.nvim' },
-    { 'rose-pine/neovim', name = 'rose-pine' },
-    { 'folke/tokyonight.nvim', branch = 'main' },
-    { 'sainnhe/everforest' },
-    { 'rebelot/kanagawa.nvim' },
-    { 'catppuccin/nvim', name = 'catppuccin' },
-    { 'milanglacier/eink.nvim' },
-}
-
-return plugin_specs
+vim.pack.add({
+    'https://github.com/EdenEast/nightfox.nvim',
+    { src = 'https://github.com/rose-pine/neovim', name = 'rose-pine' },
+    { src = 'https://github.com/folke/tokyonight.nvim', version = 'main' },
+    'https://github.com/sainnhe/everforest',
+    'https://github.com/rebelot/kanagawa.nvim',
+    { src = 'https://github.com/catppuccin/nvim', name = 'catppuccin' },
+    'https://github.com/milanglacier/eink.nvim',
+}, { confirm = false })

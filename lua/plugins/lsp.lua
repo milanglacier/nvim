@@ -39,7 +39,7 @@ local opts = function(options)
 end
 
 local bufmap = vim.api.nvim_buf_set_keymap
-local my_augroup = require('conf.builtin_extend').my_augroup
+local augroup = vim.api.nvim_create_augroup
 local autocmd = vim.api.nvim_create_autocmd
 local bufcmd = vim.api.nvim_buf_create_user_command
 local command = vim.api.nvim_create_user_command
@@ -108,7 +108,7 @@ local attach_keymaps = function(args)
 end
 
 autocmd('LspAttach', {
-    group = my_augroup,
+    group = augroup('MyLspKeymaps', {}),
     callback = attach_keymaps,
     desc = 'Attach lsp keymaps',
 })
@@ -134,7 +134,7 @@ end
 vim.o.tagfunc = 'v:lua.TAGFUNC_FALLBACK_IMMEDIATELY'
 
 autocmd('LspAttach', {
-    group = my_augroup,
+    group = augroup('MyLspDisableSemanticTokens', {}),
     callback = function(args)
         local client = vim.lsp.get_client_by_id(args.data.client_id)
         ---@diagnostic disable-next-line
@@ -216,78 +216,68 @@ command('DiagnosticInlineToggle', function()
     vim.cmd.DiagnosticVirtualTextToggle()
 end, {})
 
-return {
-    -- LSP config
-    {
-        'neovim/nvim-lspconfig',
-        event = 'LazyFile',
-        -- referenced from LazyVim Issue #6456 and commit 75a3809. Ensure
-        -- `nvim-lspconfig` is properly lazy-loaded, and prevent unexpected
-        -- behavior when restoring a session.
-        config = vim.schedule_wrap(function()
-            setup_lspconfig()
-            for _, lsp in ipairs(enabled_lsps) do
-                local executable = lsp_to_executable[lsp] or lsp
-                if vim.fn.executable(executable) == 1 then
-                    vim.lsp.enable(lsp)
-                end
+-- plugin: nvim-lspconfig
+do
+    vim.pack.add({ 'https://github.com/neovim/nvim-lspconfig' }, { confirm = false })
+
+    setup_lspconfig()
+    for _, lsp in ipairs(enabled_lsps) do
+        local executable = lsp_to_executable[lsp] or lsp
+        if vim.fn.executable(executable) == 1 then
+            vim.lsp.enable(lsp)
+        end
+    end
+end
+
+-- plugin: aerial.nvim: lsp symbols, symbol outline, etc.
+do
+    vim.pack.add({ 'https://github.com/stevearc/aerial.nvim' }, { confirm = false })
+
+    require('aerial').setup {
+        backends = { 'lsp', 'treesitter', 'markdown' },
+        close_automatic_events = { 'unsupported' },
+        filter_kind = false,
+        show_guides = true,
+    }
+end
+
+-- plugin: nvim-navic
+do
+    vim.pack.add({ 'https://github.com/SmiteshP/nvim-navic' }, { confirm = false })
+
+    require('nvim-navic').setup {
+        -- don't update winbar symbols on CursorMoved event to improve
+        -- performance.
+        lazy_update_context = true,
+    }
+
+    autocmd('LspAttach', {
+        group = augroup('MyNavicAttach', {}),
+        callback = function(args)
+            local bufnr = args.buf
+            local client = vim.lsp.get_client_by_id(args.data.client_id)
+
+            -- disable navic for quarto, as navic does not work well with otter-ls.
+            if vim.bo[bufnr].ft == 'quarto' then
+                return
             end
-        end),
-    },
 
-    -- lsp related tools, including lsp symbols, symbol outline, etc.
-    {
-        'stevearc/aerial.nvim',
-        cmd = 'AerialToggle',
-        config = function()
-            require('aerial').setup {
-                backends = { 'lsp', 'treesitter', 'markdown' },
-                close_automatic_events = { 'unsupported' },
-                filter_kind = false,
-                show_guides = true,
-            }
+            ---@diagnostic disable-next-line
+            if client.server_capabilities.documentSymbolProvider then
+                require('nvim-navic').attach(client, bufnr)
+            end
         end,
-    },
-    {
-        'SmiteshP/nvim-navic',
-        init = function()
-            autocmd('LspAttach', {
-                group = my_augroup,
-                callback = function(args)
-                    local bufnr = args.buf
-                    local client = vim.lsp.get_client_by_id(args.data.client_id)
+        desc = 'Attach navic',
+    })
+end
 
-                    -- disable navic for quarto, as navic does not work well with otter-ls.
-                    if vim.bo[bufnr].ft == 'quarto' then
-                        return
-                    end
+-- plugin: lazydev.nvim
+do
+    vim.pack.add({ 'https://github.com/folke/lazydev.nvim' }, { confirm = false })
 
-                    ---@diagnostic disable-next-line
-                    if client.server_capabilities.documentSymbolProvider then
-                        require('nvim-navic').attach(client, bufnr)
-                    end
-                end,
-                desc = 'Attach navic',
-            })
-        end,
-        config = function()
-            require('nvim-navic').setup {
-                -- don't update winbar symbols on CursorMoved event to improve
-                -- performance.
-                lazy_update_context = true,
-            }
-        end,
-    },
-
-    {
-        'folke/lazydev.nvim',
-        ft = 'lua',
-        config = function()
-            require('lazydev').setup {
-                library = {
-                    { path = '${3rd}/luv/library', words = { 'vim%.uv' } },
-                },
-            }
-        end,
-    },
-}
+    require('lazydev').setup {
+        library = {
+            { path = '${3rd}/luv/library', words = { 'vim%.uv' } },
+        },
+    }
+end

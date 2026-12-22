@@ -93,8 +93,8 @@ local function opts_desc(desc)
     }
 end
 
-keymap('n', '<A-f>', [[<cmd>lua require("conf.move_tabs").move_to_prev_tab()<CR>]], opts_desc 'win: move to prev tab')
-keymap('n', '<A-b>', [[<cmd>lua require("conf.move_tabs").move_to_next_tab()<CR>]], opts_desc 'win: move to next tab')
+keymap('n', '<A-f>', [[<cmd>lua require("ext.move_tabs").move_to_prev_tab()<CR>]], opts_desc 'win: move to prev tab')
+keymap('n', '<A-b>', [[<cmd>lua require("ext.move_tabs").move_to_next_tab()<CR>]], opts_desc 'win: move to next tab')
 
 keymap('n', '<A-w>', [[<C-w>w]], opts_desc 'win: switch win')
 keymap('n', '<A-p>', [[<C-w>p]], opts_desc 'win: prev win')
@@ -120,19 +120,19 @@ keymap('n', '<A->>', [[<C-w>>]], opts_desc 'win: increase win width')
 keymap('n', '<A-+>', [[<C-w>+]], opts_desc 'win: increase win height')
 keymap('n', '<A-->', [[<C-w>-]], opts_desc 'win: decrease win height')
 
-keymap('n', '<A-]>', [[<cmd>lua require('conf.move_tabs').scroll_in_float_win(1)<CR>]], { noremap = true })
-keymap('n', '<A-[>', [[<cmd>lua require('conf.move_tabs').scroll_in_float_win(-1)<CR>]], { noremap = true })
+keymap('n', '<A-]>', [[<cmd>lua require('ext.move_tabs').scroll_in_float_win(1)<CR>]], { noremap = true })
+keymap('n', '<A-[>', [[<cmd>lua require('ext.move_tabs').scroll_in_float_win(-1)<CR>]], { noremap = true })
 
 keymap(
     'n',
     '<Leader>wb',
-    [[<cmd>lua require("conf.move_tabs").move_to_prev_tab()<CR>]],
+    [[<cmd>lua require("ext.move_tabs").move_to_prev_tab()<CR>]],
     opts_desc 'win: move to prev tab'
 )
 keymap(
     'n',
     '<Leader>wf',
-    [[<cmd>lua require("conf.move_tabs").move_to_next_tab()<CR>]],
+    [[<cmd>lua require("ext.move_tabs").move_to_next_tab()<CR>]],
     opts_desc 'win: move to next tab'
 )
 

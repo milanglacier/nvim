@@ -1,7 +1,7 @@
 local autocmd = vim.api.nvim_create_autocmd
 local set_hl = vim.api.nvim_set_hl
 local api = vim.api
-local starter_group = api.nvim_create_augroup('Starter', {})
+local starter_group = api.nvim_create_augroup('MyStarter', {})
 
 set_hl(0, 'StarterVerse', { link = 'Title' })
 set_hl(0, 'StarterQuote', { link = 'SpecialChar' })
@@ -144,7 +144,7 @@ local new_theme = require('conf.colorscheme').pick_randomly
 H.items = {
     { name = 'New [T]heme    ', action = new_theme },
     { name = 'New [V]erses   ', action = new_verse },
-    { name = 'Neovim [I]nfo  ', action = 'Lazy profile' },
+    { name = 'Plugin [I]nfo  ', action = 'packupdate ++offline' },
     { name = 'Open [P]rojects', action = 'FF projects' },
     { name = '[R]ecent File  ', action = 'FF oldfiles' },
     { name = 'Open [F]ile    ', action = 'FF find_files' },
@@ -241,6 +241,8 @@ SETUP_STARTER = function()
         'nomodeline',
         'foldlevel=999',
         'nowrap',
+        -- Hide the default statusline on starter until lualine loads
+        'statusline=%#Normal#',
     }
     vim.cmd(string.format('silent! noautocmd setlocal %s', table.concat(options, ' ')))
 

@@ -1,20 +1,7 @@
 local command = vim.api.nvim_create_user_command
 local keymap = vim.api.nvim_set_keymap
 
-local M = {
-    {
-        import = 'plugins.fuzzy_finders.telescope',
-        cond = Milanglacier.fuzzy_finder == 'telescope',
-    },
-    {
-        import = 'plugins.fuzzy_finders.fzf',
-        cond = Milanglacier.fuzzy_finder == 'fzf',
-    },
-    {
-        import = 'plugins.fuzzy_finders.snacks',
-        cond = Milanglacier.fuzzy_finder == 'snacks',
-    },
-}
+local M = {}
 
 ---- Fzf ----
 
@@ -53,7 +40,7 @@ fzf.dap_breakpoints = 'FzfLua dap_breakpoints'
 fzf.dap_variables = 'FzfLua dap_variables'
 fzf.dap_frames = 'FzfLua dap_frames'
 
---lsp
+-- lsp
 fzf.lsp_type_definitions = 'FzfLua lsp_typedefs'
 fzf.lsp_references = 'FzfLua lsp_references'
 fzf.lsp_definitions = 'FzfLua lsp_definitions'
@@ -69,7 +56,7 @@ fzf.workspace_diagnositcs = function()
     }
 end
 
----- Telescope ____
+---- Telescope ----
 
 local telescope = {}
 telescope.projects = 'Telescope projects'
@@ -109,7 +96,7 @@ telescope.lsp_outgoing_calls = 'Telescope lsp_outgoing_calls jump_type=tab'
 telescope.buf_diagnositcs = 'Telescope diagnostics bufnr=0'
 telescope.workspace_diagnositcs = 'Telescope diagnostics root_dir=true'
 
----- snacks ----
+---- Snacks ----
 
 local snacks = {}
 
@@ -179,13 +166,19 @@ end
 
 if Milanglacier.fuzzy_finder == 'telescope' then
     M.actions = telescope
+    M.ensure_setup = require('plugins.fuzzy_finders.telescope').setup
 elseif Milanglacier.fuzzy_finder == 'fzf' then
     M.actions = fzf
+    M.ensure_setup = require('plugins.fuzzy_finders.fzf').setup
 else
     M.actions = snacks
+    require 'plugins.fuzzy_finders.snacks'
 end
 
 command('FF', function(args)
+    if M.ensure_setup then
+        M.ensure_setup()
+    end
     local fn = M.actions[args.args]
     if type(fn) == 'function' then
         fn()

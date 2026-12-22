@@ -1,0 +1,6 @@
+require 'ext.move_tabs'
+require 'ext.ui'
+require 'ext.python_env'
+require 'ext.vcs'
+require 'ext.starter'
+require 'ext.pandoc_preview'
