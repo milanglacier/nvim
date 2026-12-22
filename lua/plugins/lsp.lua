@@ -276,10 +276,8 @@ do
     vim.pack.add({ 'https://github.com/folke/lazydev.nvim' }, { confirm = false })
 
     require('lazydev').setup {
-        -- lua_ls gives a project's .luarc.json priority over the settings sent
-        -- by lazydev. Lazydev makes lua_ls ignore `/lua` and adds that directory
-        -- back through `workspace.library`. If .luarc.json also sets
-        -- `workspace.library`, the directory is lost and no module resolves.
+        -- Lazydev conflicts with a project's own .luarc.json: go to definition
+        -- stops working and false warnings appear. Let .luarc.json win.
         enabled = function(root_dir)
             return not (vim.uv.fs_stat(root_dir .. '/.luarc.json') or vim.uv.fs_stat(root_dir .. '/.luarc.jsonc'))
         end,
