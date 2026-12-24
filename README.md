@@ -474,12 +474,16 @@ The following keymaps rely on
 
 | Mode | LHS  | RHS/Functionality                                             |
 | ---- | ---- | ------------------------------------------------------------- |
-| ov   | an   | Text object: find the next following "around" text object     |
-| ov   | aN   | Text object: find the previous following "around" text object |
-| ov   | in   | Text object: find the next following "inner" text object      |
-| ov   | iN   | Text object: find the previous following "inner" text object  |
+| ov   | aN   | Text object: find the next "around" text object               |
+| ov   | aP   | Text object: find the previous "around" text object           |
+| ov   | iN   | Text object: find the next "inner" text object                |
+| ov   | iP   | Text object: find the previous "inner" text object            |
 | nov  | `g(` | Motion: go to the start of the following "around" text object |
 | nov  | `g)` | Motion: go to the end of the following "around" text object   |
+
+Neovim's built-in `an`/`in` mappings select parent/child tree-sitter nodes,
+and `al`/`il` select all lines/current line. Mini.ai's defaults override these,
+so this configuration uses other prefixes for its next/last variants.
 
 ### Block text movement
 

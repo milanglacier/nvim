@@ -34,11 +34,13 @@ do
             ["'"] = false,
         },
         mappings = {
-            -- Next/last variants
-            around_next = 'an',
-            inside_next = 'in',
-            around_last = 'aN',
-            inside_last = 'iN',
+            -- Neovim maps `an`/`in` to tree-sitter incremental selection and
+            -- `al`/`il` to line text objects. Mini.ai's defaults override
+            -- these, so use alternate prefixes for its next/last variants.
+            around_next = 'aN',
+            inside_next = 'iN',
+            around_last = 'aP',
+            inside_last = 'iP',
             -- Move cursor to corresponding edge of `a` textobject
             goto_left = 'g(',
             goto_right = 'g)',
