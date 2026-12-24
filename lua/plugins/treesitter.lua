@@ -78,6 +78,10 @@ do
         require('nvim-treesitter').update():wait(300000)
     end
 
+    -- FIXME: Wait for rainbow-delimiters.nvim and vim-matchup to update their vim
+    -- queries for the rewritten tree-sitter-vim parser (introduced in nvim-treesitter
+    -- 734276cb) before updating nvim-treesitter, nvim-treesitter-context, and
+    -- nvim-treesitter-textobjects.
     vim.pack.add({
         { src = 'https://github.com/nvim-treesitter/nvim-treesitter', version = 'main' },
         { src = 'https://github.com/nvim-treesitter/nvim-treesitter-textobjects', version = 'main' },

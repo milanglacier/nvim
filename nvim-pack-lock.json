@@ -144,16 +144,16 @@
       "src": "https://github.com/mfussenegger/nvim-treehopper"
     },
     "nvim-treesitter": {
-      "rev": "3fd62232102afa011518bf01a2751a2019e13307",
+      "rev": "7691d6af4e970f33c80369e25bd151c62b21d04d",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter",
       "version": "'main'"
     },
     "nvim-treesitter-context": {
-      "rev": "31ec3ecf0e9b3b62d6e725e4aeba5c4d19699800",
+      "rev": "9606338fcfa98093a17146567ca1a7dfc06fa999",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter-context"
     },
     "nvim-treesitter-textobjects": {
-      "rev": "34c0fd669f59b4e4f3d5d0e35989007cce9d7a4c",
+      "rev": "5c7b0263797dfd1bd6202f2b219f3b53a80b2187",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter-textobjects",
       "version": "'main'"
     },
